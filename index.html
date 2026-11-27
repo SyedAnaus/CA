@@ -1,29 +1,266 @@
-<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!--
     UCC GenAI Statement
-    
+
     I used the following GenAI tool(s) in the preparation of this assessment:
-    
-    - INSERT A LIST OF THE TOOLS YOU USED (WRITE \"NONE\" IF YOU DIDN'T USE GenAI)
-    
+
+    - ChatGPT (OpenAI), used through Codex
+    - Claude (Anthropic), used through Claude Code
+
     I used this tool (or these tools) to:
 
-    - FOR EACH TOOL, INSERT WHAT YOU USED IT FOR, HOW YOU ENGAGED WITH THE TOOL AND THE IMPACT IT HAD ON THIS PIECE OF WORK. (WRITE \"N/A\" IF YOU DIDN't USE GenAI)
-    
+    - ChatGPT (OpenAI): I supplied the assessment brief, my microcontroller theme
+      and a reference timeline. It suggested the first set of milestones and
+      sources and drafted the first version of this homepage. That version has
+      since been replaced, but it shaped my choice of chips and sources.
+
+    - Claude (Anthropic): I supplied reference images for a retro game-menu look,
+      the sprite packs, the Pixelarticons icon set and the Monocraft font, and
+      asked for a horizontal navigation bar listing the microcontrollers from
+      oldest to newest. It checked the historical facts against the linked
+      sources, wrote the page text, drafted the HTML and CSS, prepared the font
+      and image files, and checked the page in Chrome and the HTML validator.
+      Its output forms the current version of this homepage. Every part it
+      drafted is marked with an attribution comment.
+
     By submitting this assignment online, I understand that I am asserting that:
 
     - I have reviewed and evaluated all GenAI-generated content and confirm that it accurately reflects my understanding and intended meaning. I maintain full responsibility for the content and its accuracy.
 
     - I followed Derek Bridge's instructions on the permitted use of GenAI for this assessment. In particular, next to every part of the HTML and CSS where I used GenAI, I have given an attribution.
 
-    I have read and understood the regulations of University College Cork concerning: https://www.ucc.ie/en/academicgov/policies/standards/#academic-integrity.  I understand that breaches of academic integrity can incur penalties."
--->
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-
+    I have read and understood the regulations of University College Cork concerning: https://www.ucc.ie/en/academicgov/policies/standards/#academic-integrity.  I understand that breaches of academic integrity can incur penalties.
+    -->
+    <!-- GenAI attribution: Claude (Anthropic) drafted the page metadata, favicon and stylesheet links. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A retro, game-menu tour of four microcontrollers, from the 4-bit Texas Instruments TMS1000 of 1974 to the 32-bit, Wi-Fi-equipped ESP32 of 2016.">
+    <title>Evolution of the Microcontroller · Silicon Timeline</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- GenAI attribution: Claude (Anthropic) drafted the skip link and the main navigation, which lists the chips from oldest to newest. -->
+    <a href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html" aria-current="page"><img src="images/icons/home.svg" alt="Home" width="24" height="24"></a></li>
+                <li><a href="tms1000.html"><img src="images/icons/calculator.svg" alt="" width="24" height="24">TMS1000 <time datetime="1974">1974</time></a></li>
+                <li><a href="intel-8051.html"><img src="images/icons/keyboard.svg" alt="" width="24" height="24">Intel 8051 <time datetime="1980">1980</time></a></li>
+                <li><a href="msp430.html"><img src="images/icons/battery-full.svg" alt="" width="24" height="24">MSP430 <time datetime="1992">1992</time></a></li>
+                <li><a href="esp32.html"><img src="images/icons/wifi.svg" alt="" width="24" height="24">ESP32 <time datetime="2016">2016</time></a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main id="main">
+        <!-- GenAI attribution: Claude (Anthropic) drafted the page heading, introduction and in-page links. -->
+        <h1>Evolution <span>of the microcontroller</span></h1>
+        <p>In 1974 Texas Instruments put a whole computer on one cheap chip. Four microcontrollers, oldest to newest, show how that idea grew from a 4-bit calculator brain into a 32-bit chip with Wi-Fi.</p>
+        <nav aria-label="On this page">
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#specs">Spec sheet</a></li>
+            </ul>
+        </nav>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the overview panel and the sprite "recipe" figure. -->
+        <section id="overview">
+            <h2><img src="images/icons/cpu.svg" alt="" width="24" height="24">What is a microcontroller?</h2>
+            <p>A microcontroller is a complete computer on a single chip. Next to the processor sit memory for the program and its data, and input/output pins that read buttons and sensors or switch lights and motors on and off.</p>
+            <p>You rarely notice them, yet they run microwave ovens, remote controls, washing machines, toys and cars. The four chips below show how far they have come.</p>
+            <blockquote cite="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">
+                <p>Hidden by the hundreds in appliances, automobiles, and personal electronics products, the MCU may be today's most ubiquitous semiconductor device.</p>
+            </blockquote>
+            <p>— <cite><a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">Computer History Museum</a></cite></p>
+            <figure>
+                <ul>
+                    <li><img src="images/parts/cpu.png" alt="" width="64" height="64"><abbr title="Central processing unit">CPU</abbr></li>
+                    <li><img src="images/parts/memory.png" alt="" width="128" height="64">Memory</li>
+                    <li><img src="images/parts/gamepad.png" alt="" width="52" height="36"><abbr title="Input/output">I/O</abbr></li>
+                    <li><img src="images/parts/microcontroller.png" alt="" width="64" height="64"><abbr title="Microcontroller unit">MCU</abbr></li>
+                </ul>
+                <figcaption>A processor, memory and input/output on one piece of silicon make a microcontroller.</figcaption>
+            </figure>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the timeline structure and entry text.
+             The source links in each entry credit the facts it uses. -->
+        <section id="timeline">
+            <h2><img src="images/icons/hourglass.svg" alt="" width="24" height="24">Timeline</h2>
+            <p>Each chip changed what a microcontroller could do. Select one to open its full entry.</p>
+            <ol>
+                <li>
+                    <article>
+                        <header>
+                            <h3>TMS1000 <time datetime="1974">1974</time></h3>
+                            <p>Texas Instruments</p>
+                        </header>
+                        <p><strong>A computer on one chip.</strong> Grown from TI's single-chip calculator, the TMS1000 put a 4-bit processor, 1 KB of program memory and 32 bytes of RAM on one sliver of silicon. At about $2 each in volume, it found its way into garage door openers, games and toys such as Speak &amp; Spell.</p>
+                        <footer>
+                            <a href="tms1000.html">View TMS1000</a>
+                            <p>Source: <a href="https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/">Computer History Museum</a></p>
+                        </footer>
+                    </article>
+                    <figure>
+                        <img src="images/chips/tms1000.png" alt="Pixel art of a black plastic chip with two rows of metal legs" width="128" height="128">
+                        <figcaption>28-pin plastic <abbr title="Dual in-line package">DIP</abbr></figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <article>
+                        <header>
+                            <h3>Intel 8051 <time datetime="1980">1980</time></h3>
+                            <p>Intel</p>
+                        </header>
+                        <p><strong>The standard that stuck.</strong> Intel packed an 8-bit processor, 4 KB of program memory, 128 bytes of RAM, two timers, a serial port and 32 input/output lines into one 40-pin package. It could flip a single bit in one instruction, ideal for relays and sensors, and its design still ships inside chips today.</p>
+                        <footer>
+                            <a href="intel-8051.html">View Intel 8051</a>
+                            <p>Source: <a href="https://www.allaboutcircuits.com/news/the-intel-8051-how-a-1980-microcontroller-lasts-the-test-of-time/">All About Circuits</a></p>
+                        </footer>
+                    </article>
+                    <figure>
+                        <img src="images/chips/intel-8051.png" alt="Pixel art of a ceramic chip with a gold lid and gold legs" width="128" height="128">
+                        <figcaption>40-pin ceramic <abbr title="Dual in-line package">DIP</abbr></figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <article>
+                        <header>
+                            <h3>MSP430 <time datetime="1992">1992</time></h3>
+                            <p>Texas Instruments</p>
+                        </header>
+                        <p><strong>Years on a battery.</strong> Designed in Freising, Germany, the 16-bit MSP430 was built to sip power. It sleeps between jobs and wakes in an instant to take a reading, so meters and sensors can run for years on one battery. TI says its most frugal models can even run on power from grapes.</p>
+                        <footer>
+                            <a href="msp430.html">View MSP430</a>
+                            <p>Sources: <a href="https://www.ti.com/lit/pdf/ssztaf0">Texas Instruments</a>, <a href="https://en.wikipedia.org/wiki/TI_MSP430">Wikipedia</a></p>
+                        </footer>
+                    </article>
+                    <figure>
+                        <img src="images/chips/msp430.png" alt="Pixel art of a square black chip with legs on all four sides" width="128" height="128">
+                        <figcaption>64-pin <abbr title="Quad flat package">QFP</abbr></figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <article>
+                        <header>
+                            <h3>ESP32 <time datetime="2016">2016</time></h3>
+                            <p>Espressif Systems</p>
+                        </header>
+                        <p><strong>Wireless built in.</strong> Shanghai's Espressif Systems combined two 32-bit processor cores running at up to 240 MHz, 520 KB of RAM, Wi-Fi and Bluetooth in one chip. Connecting a gadget to the internet suddenly took a single inexpensive part, and the ESP32 became a favourite for smart-home devices and hobby projects.</p>
+                        <footer>
+                            <a href="esp32.html">View ESP32</a>
+                            <p>Sources: <a href="https://www.espressif.com/en/media_overview/news/20160907-esp32briefing">Espressif</a>, <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">ESP32 datasheet</a></p>
+                        </footer>
+                    </article>
+                    <figure>
+                        <img src="images/chips/esp32.png" alt="Pixel art of a module covered by a silver metal shield" width="128" height="128">
+                        <figcaption>Shielded Wi-Fi module</figcaption>
+                    </figure>
+                </li>
+            </ol>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the comparison table and its notes. -->
+        <section id="specs">
+            <h2><img src="images/icons/chart.svg" alt="" width="24" height="24">Spec sheet</h2>
+            <p>Forty-two years of progress, side by side. Clock speed is not the whole story: the 8051 needs 12 clock ticks for each step, so the slower-clocked MSP430 gets through about as much work while using far less power.</p>
+            <figure>
+                <table>
+                    <caption>The four chips at launch</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Spec</th>
+                            <th scope="col">TMS1000</th>
+                            <th scope="col">Intel 8051</th>
+                            <th scope="col">MSP430</th>
+                            <th scope="col">ESP32</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Year</th>
+                            <td>1974</td>
+                            <td>1980</td>
+                            <td>1992</td>
+                            <td>2016</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Maker</th>
+                            <td>Texas Instruments</td>
+                            <td>Intel</td>
+                            <td>Texas Instruments</td>
+                            <td>Espressif Systems</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Data width</th>
+                            <td>4-bit</td>
+                            <td>8-bit</td>
+                            <td>16-bit</td>
+                            <td>32-bit, 2 cores</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Top clock speed</th>
+                            <td>0.4 MHz</td>
+                            <td>12 MHz</td>
+                            <td>3.3 MHz</td>
+                            <td>240 MHz</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RAM</th>
+                            <td>32 bytes</td>
+                            <td>128 bytes</td>
+                            <td>512 bytes</td>
+                            <td>520 KB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Program memory</th>
+                            <td>1 KB ROM</td>
+                            <td>4 KB ROM</td>
+                            <td>16 KB ROM</td>
+                            <td>External flash</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Package</th>
+                            <td>28-pin DIP</td>
+                            <td>40-pin DIP</td>
+                            <td>64-pin QFP</td>
+                            <td>48-pin QFN</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Wireless</th>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>Wi-Fi, Bluetooth</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+            <p>MSP430 figures are for the first-generation MSP430C325. The ESP32 runs its programs from a separate flash chip. <abbr title="Quad flat no-lead">QFN</abbr> chips have flat contacts under their edges instead of legs.</p>
+            <p>Sources: <a href="https://www.bitsavers.org/components/ti/TMS1000/TMS_1000_Series_Data_Manual_Dec76.pdf">TMS 1000 Series Data Manual</a> (Texas Instruments, 1976), <a href="https://www.allaboutcircuits.com/news/the-intel-8051-how-a-1980-microcontroller-lasts-the-test-of-time/">All About Circuits</a>, the MSP430C32x datasheet SLAS219B (Texas Instruments, 2000) and the <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">ESP32 datasheet</a>.</p>
+        </section>
+    </main>
+
+    <!-- GenAI attribution: Claude (Anthropic) drafted the footer and the credits list. -->
+    <footer>
+        <p>Silicon Timeline · CS1115 Web Development 1</p>
+        <p><a href="#top">Back to top</a></p>
+        <h2>Credits</h2>
+        <dl>
+            <dt>Chip sprites</dt>
+            <dd><a href="https://opengameart.org/content/microchips-cpus-ics">Microchips / CPUs / ICs</a> by knekko (CC0)</dd>
+            <dt>Part sprites</dt>
+            <dd><a href="https://soireegames.itch.io/tech-pixelart">Tech Pixel Art</a> by <a href="http://www.soiree.info">Soiree Games</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://beedly10.itch.io/computer-component-pixel-art-pack">Computer Component Pixel Art Pack</a> by beedly10 and <a href="https://blue00.itch.io/electronics-pixel-pack">Electronics Pixel Pack</a> by blue00</dd>
+            <dt>Icons</dt>
+            <dd><a href="https://pixelarticons.com/free/">Pixelarticons</a> by Gerrit Halfmann (MIT)</dd>
+            <dt>Font</dt>
+            <dd><a href="https://github.com/IdreesInc/Monocraft">Monocraft</a> by Idrees Hassan (SIL Open Font License)</dd>
+        </dl>
+    </footer>
 </body>
 </html>
