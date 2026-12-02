@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- The UCC GenAI Statement for this site is at the top of index.html. -->
+    <!-- GenAI attribution: Claude (Anthropic) drafted the page metadata, favicon and stylesheet links. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Level 3 of the Silicon Timeline: Texas Instruments' 16-bit MSP430, built in Germany to sleep between jobs and run for years on one battery.">
+    <title>MSP430 (1992) · Silicon Timeline</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- GenAI attribution: Claude (Anthropic) drafted the skip link and the main navigation, which lists the chips from oldest to newest. -->
+    <a href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html"><img src="images/icons/home.svg" alt="Home" width="24" height="24"></a></li>
+                <li><a href="tms1000.html"><img src="images/icons/calculator.svg" alt="" width="24" height="24">TMS1000 <time datetime="1974">1974</time></a></li>
+                <li><a href="intel-8051.html"><img src="images/icons/keyboard.svg" alt="" width="24" height="24">Intel 8051 <time datetime="1980">1980</time></a></li>
+                <li><a href="msp430.html" aria-current="page"><img src="images/icons/battery-full.svg" alt="" width="24" height="24">MSP430 <time datetime="1992">1992</time></a></li>
+                <li><a href="esp32.html"><img src="images/icons/wifi.svg" alt="" width="24" height="24">ESP32 <time datetime="2016">2016</time></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- GenAI attribution: Claude (Anthropic) drafted the page heading and introduction. -->
+        <h1>MSP430 <span>Level 3 · 1992</span></h1>
+        <p>A 16-bit chip that spends most of its life asleep, wakes in microseconds when there is work to do, and makes one battery last for years.</p>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the status window: the spinning chip, its stats and the level list.
+             The stat bars compare the four chips on the scales explained in the note below them. MSP430 figures are for the MSP430C325. -->
+        <aside>
+            <h2><img src="images/icons/chart-bar-big.svg" alt="" width="24" height="24">Status</h2>
+            <figure>
+                <img src="images/chips/msp430.png" alt="Pixel art of the MSP430, a square black chip with legs on all four sides" width="128" height="128">
+                <figcaption>64-pin QFP</figcaption>
+            </figure>
+            <p>MSP430 <span>Lv 3</span></p>
+            <dl>
+                <dt>Maker</dt>
+                <dd>Texas Instruments</dd>
+                <dt>Data width</dt>
+                <dd><meter min="0" max="32" value="16" aria-hidden="true"></meter>16-bit</dd>
+                <dt>Clock</dt>
+                <dd><meter min="0" max="10" value="4.5" aria-hidden="true"></meter>3.3 MHz</dd>
+                <dt>RAM</dt>
+                <dd><meter min="0" max="10" value="3.7" aria-hidden="true"></meter>512 bytes</dd>
+                <dt>Program</dt>
+                <dd><meter min="0" max="10" value="3.3" aria-hidden="true"></meter>16 KB</dd>
+            </dl>
+            <p>A full bar matches the ESP32, the last chip on the timeline. Clock and memory bars use a log scale.</p>
+            <nav aria-label="Levels">
+                <h3>Levels</h3>
+                <ol>
+                    <li><a href="#power-on">Power on</a></li>
+                    <li><a href="#inside">Inside the chip</a></li>
+                    <li><a href="#in-the-wild">In the wild</a></li>
+                    <li><a href="#side-quest">Side quest</a></li>
+                </ol>
+            </nav>
+        </aside>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 1 and its checkpoint. -->
+        <section id="power-on">
+            <h2><img src="images/icons/power.svg" alt="" width="24" height="24">Level 1: Power on</h2>
+            <p>Texas Instruments created the MSP430 in Freising, a town north of Munich. Its job was to run battery-powered gadgets, such as meters and sensors, for years at a time.</p>
+            <p>The trick is sleep. An early model, the MSP430C325, idles on as little as 0.1 microamps. When there is work to do it wakes in under 6 microseconds, does the job, then naps again.</p>
+            <aside>
+                <p><strong>Fact:</strong> TI says its lowest-power MSP430 chips can run on power from grapes.</p>
+            </aside>
+            <fieldset>
+                <legend><strong><img src="images/icons/key.svg" alt="" width="24" height="24">Checkpoint</strong> How does the MSP430 make one battery last for years?</legend>
+                <label><input type="radio" name="checkpoint-1" value="fast">It runs flat out so it finishes sooner</label>
+                <label><input type="radio" name="checkpoint-1" value="correct">It sleeps between jobs and wakes in microseconds</label>
+                <label><input type="radio" name="checkpoint-1" value="mains">It recharges itself from the mains</label>
+                <p>Not quite. What does it do between jobs?</p>
+                <p>Correct: sleep is the superpower. Level 2 is open. <a href="#inside">Enter level 2</a></p>
+            </fieldset>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 2, the die map and its checkpoint.
+             The parts and figures come from Texas Instruments' MSP430C32x datasheet, SLAS219B (2000). -->
+        <section id="inside">
+            <h2><img src="images/icons/circuit-board.svg" alt="" width="24" height="24">Level 2: Inside the chip</h2>
+            <p>The MSP430C325 adds parts for the real world: a converter for sensor signals and a driver for a small screen. Select a part of the chip to see what it does.</p>
+            <figure>
+                <fieldset>
+                    <legend>MSP430C325 die map</legend>
+                    <label><input type="radio" name="part" checked>ROM <small>16 KB</small></label>
+                    <label><input type="radio" name="part">RAM <small>512 bytes</small></label>
+                    <label><input type="radio" name="part">CPU <small>16-bit</small></label>
+                    <label><input type="radio" name="part">Clock <small>3.3 MHz</small></label>
+                    <label><input type="radio" name="part">ADC <small>6 inputs</small></label>
+                    <label><input type="radio" name="part">LCD driver <small>84 segments</small></label>
+                    <label><input type="radio" name="part">Ports and timers <small>I/O</small></label>
+                </fieldset>
+                <dl>
+                    <dt>ROM: the program</dt>
+                    <dd>Holds the program: 16 KB, four times the 8051's.</dd>
+                    <dt>RAM: working memory</dt>
+                    <dd>512 bytes, again four times the 8051's.</dd>
+                    <dt>CPU: 16-bit RISC</dt>
+                    <dd>A 16-bit processor with a small, regular set of instructions and 16 registers. Its fastest instructions take 300 nanoseconds.</dd>
+                    <dt>Clock: the alarm</dt>
+                    <dd>Runs from one 32 kHz watch crystal. A digitally controlled oscillator multiplies that up to 3.3 MHz, and is ready less than 6 microseconds after the chip wakes.</dd>
+                    <dt>ADC: sensing</dt>
+                    <dd>The analog-to-digital converter turns a sensor's voltage into a number. It has six inputs and up to 14 bits of range.</dd>
+                    <dt>LCD driver: the display</dt>
+                    <dd>Drives a liquid crystal display directly, up to 84 segments: plenty for the digits on a meter.</dd>
+                    <dt>Ports and timers</dt>
+                    <dd>Digital input/output pins, timers and a counter, for buttons, pulses and serial data.</dd>
+                </dl>
+                <figcaption>A simplified map of the MSP430C325's parts. Use the arrow keys to step through them.</figcaption>
+            </figure>
+            <fieldset>
+                <legend><strong><img src="images/icons/key.svg" alt="" width="24" height="24">Checkpoint</strong> Which part turns a sensor's voltage into a number?</legend>
+                <label><input type="radio" name="checkpoint-2" value="lcd">The LCD driver</label>
+                <label><input type="radio" name="checkpoint-2" value="correct">The analog-to-digital converter</label>
+                <label><input type="radio" name="checkpoint-2" value="clock">The clock</label>
+                <p>Not quite. Look for the part with "analog" in its name.</p>
+                <p>Correct: voltage in, number out. Level 3 is open. <a href="#in-the-wild">Enter level 3</a></p>
+            </fieldset>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 3, the level-up table and its checkpoint. -->
+        <section id="in-the-wild">
+            <h2><img src="images/icons/earth.svg" alt="" width="24" height="24">Level 3: In the wild</h2>
+            <p>That mix suited sensor systems that take a reading, show it on a small screen or send it on, and keep going on one battery: meters, monitors and the like.</p>
+            <p>It even reached orbit. In 2019 the KickSat-2 mission released 105 "Sprite" satellites, each about the size of a cracker and run by a TI CC430, which pairs an MSP430 with a radio.</p>
+            <figure>
+                <table>
+                    <caption>Level up: Intel 8051 → MSP430</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Stat</th>
+                            <th scope="col">Intel 8051</th>
+                            <th scope="col">MSP430</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Data width</th>
+                            <td>8-bit</td>
+                            <td>16-bit</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Clock</th>
+                            <td>12 MHz</td>
+                            <td>3.3 MHz</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Fastest instruction</th>
+                            <td>1 µs</td>
+                            <td>0.3 µs</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RAM</th>
+                            <td>128 bytes</td>
+                            <td>512 bytes</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Program</th>
+                            <td>4 KB</td>
+                            <td>16 KB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">New skills</th>
+                            <td>Timers, serial port, bit control</td>
+                            <td>Deep sleep, sensor input, LCD driver</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+            <p>The clock is slower, yet the MSP430 is quicker: a simple instruction takes one tick of its clock, where the 8051 needed twelve.</p>
+            <fieldset>
+                <legend><strong><img src="images/icons/key.svg" alt="" width="24" height="24">Checkpoint</strong> Why did the MSP430 suit both tiny satellites and long-life meters?</legend>
+                <label><input type="radio" name="checkpoint-3" value="clock">It had the fastest clock on the timeline</label>
+                <label><input type="radio" name="checkpoint-3" value="correct">It needed very little power</label>
+                <label><input type="radio" name="checkpoint-3" value="wifi">It had Wi-Fi built in</label>
+                <p>Not quite. What does a battery-powered gadget need most?</p>
+                <p>Correct. Level 4 is open. <a href="#side-quest">Enter level 4</a></p>
+            </fieldset>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 4, the side quest. -->
+        <section id="side-quest">
+            <h2><img src="images/icons/flag.svg" alt="" width="24" height="24">Level 4: Side quest</h2>
+            <p>TI's first LaunchPad, a small MSP430 board, cost just $4.30 when it came out in 2010. One makes a good plant-sitter.</p>
+            <article>
+                <h3>Quest: keep a plant alive</h3>
+                <figure>
+                    <ul>
+                        <li><img src="images/chips/msp430.png" alt="" width="128" height="128">MSP430</li>
+                        <li><img src="images/icons/waves.svg" alt="" width="24" height="24">Soil probe</li>
+                        <li><img src="images/icons/lightbulb.svg" alt="" width="24" height="24">LED</li>
+                        <li><img src="images/icons/battery-full.svg" alt="" width="24" height="24">2 AA cells</li>
+                        <li><img src="images/icons/leaf.svg" alt="" width="24" height="24">Plant alarm</li>
+                    </ul>
+                    <figcaption>Recipe: an MSP430, a soil probe, an LED and two AA batteries.</figcaption>
+                </figure>
+                <ol>
+                    <li>Push two probes into the soil. Wet soil conducts better, so the reading changes as it dries.</li>
+                    <li>Read the probe with the analog-to-digital converter.</li>
+                    <li>If the soil is dry, blink the LED.</li>
+                    <li>Sleep until a timer wakes the chip for the next check.</li>
+                </ol>
+                <p><strong>Reward:</strong> Skill learned: sensing on a battery.</p>
+            </article>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the closing circuit. Each cleared checkpoint closes a switch,
+             and once every level is open the current reaches the bulb and it lights. -->
+        <figure>
+            <figcaption><img src="images/icons/lightbulb.svg" alt="" width="24" height="24">Final circuit</figcaption>
+            <ol>
+                <li><img src="images/chips/msp430.png" alt="" width="128" height="128">MSP430</li>
+                <li>Level 1</li>
+                <li>Level 2</li>
+                <li>Level 3</li>
+                <li>Bulb</li>
+            </ol>
+            <p>Clear all three checkpoints to close the switches and light the bulb.</p>
+            <p><strong>Circuit complete: level 3 clear</strong> <a href="esp32.html">Next: ESP32</a></p>
+        </figure>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the help bar that links the chip pages in order. -->
+        <nav aria-label="Timeline">
+            <p>Clear a checkpoint to open the next level.</p>
+            <ul>
+                <li><a href="intel-8051.html" rel="prev">Intel 8051</a></li>
+                <li><a href="index.html#timeline"><img src="images/icons/home.svg" alt="" width="24" height="24">Timeline</a></li>
+                <li><a href="esp32.html" rel="next">ESP32</a></li>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- GenAI attribution: Claude (Anthropic) drafted the footer, the sources list and the credits. -->
+    <footer>
+        <p>Silicon Timeline · CS1115 Web Development 1</p>
+        <p><a href="#top">Back to top</a></p>
+        <h2>Sources</h2>
+        <ul>
+            <li><a href="https://www.ti.com/lit/pdf/ssztaf0">Celebrating #MSP430love</a>, Texas Instruments, 2017</li>
+            <li>MSP430C32x mixed signal microcontroller datasheet, SLAS219B, Texas Instruments, 2000</li>
+            <li><a href="https://en.wikipedia.org/wiki/KickSat">KickSat</a>, Wikipedia</li>
+            <li><a href="https://www.eejournal.com/article/20100623-07/">TI's new $4.30 LaunchPad</a>, EE Journal, 2010</li>
+        </ul>
+        <h2>Credits</h2>
+        <dl>
+            <dt>Chip sprite</dt>
+            <dd><a href="https://opengameart.org/content/microchips-cpus-ics">Microchips / CPUs / ICs</a> by knekko (CC0)</dd>
+            <dt>Icons</dt>
+            <dd><a href="https://pixelarticons.com/free/">Pixelarticons</a> by Gerrit Halfmann (MIT)</dd>
+            <dt>Font</dt>
+            <dd><a href="https://github.com/IdreesInc/Monocraft">Monocraft</a> by Idrees Hassan (SIL Open Font License)</dd>
+        </dl>
+    </footer>
+</body>
+</html>

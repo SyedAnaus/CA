@@ -8,12 +8,39 @@
     --ink-soft: #57523f;
     --rust: #8c3620;
     --line: #8c8775;
+    --die: #4b4637;
+    --glow: #f2c14e;
+    --glow-dim: #b98a2c;
+    --pad: #b79d6a;
     --shadow: rgb(59 55 43 / 0.3);
     --grid-line: rgb(59 55 43 / 0.07);
     --px: 0.25rem;
     --inset: 1rem;
     --gutter: clamp(1rem, 4vw, 3rem);
     --font: "Monocraft", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* A highlight bar that sweeps in from the left when a menu item is selected, as in NieR:Automata. */
+    --sweep: linear-gradient(var(--ink) 0 0) 0 0 / 0 100% no-repeat;
+    --sweep-light: linear-gradient(var(--panel) 0 0) 0 0 / 0 100% no-repeat;
+    --grid:
+        linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 1rem 1rem,
+        linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 1rem 1rem;
+    --stripes: repeating-linear-gradient(var(--paper) 0 2px, transparent 2px 4px);
+    --sunken: inset 3px 3px 0 rgb(59 55 43 / 0.35), inset -3px -3px 0 rgb(255 255 255 / 0.35);
+    --raised: inset 3px 3px 0 rgb(255 255 255 / 0.35), inset -3px -3px 0 rgb(59 55 43 / 0.35);
+    /* Pixel shapes for clip-path: a play arrow on a 4 by 7 grid and a padlock on a 10 by 12 grid. */
+    --arrow: polygon(0 0, 25% 0, 25% 14.29%, 50% 14.29%, 50% 28.57%, 75% 28.57%,
+        75% 42.86%, 100% 42.86%, 100% 57.14%, 75% 57.14%, 75% 71.43%, 50% 71.43%,
+        50% 85.71%, 25% 85.71%, 25% 100%, 0 100%);
+    --padlock: polygon(evenodd, 20% 0, 80% 0, 80% 41.67%, 100% 41.67%, 100% 100%, 0 100%,
+        0 41.67%, 20% 41.67%, 20% 0, 40% 16.67%, 60% 16.67%, 60% 41.67%, 40% 41.67%,
+        40% 16.67%, 20% 0, 40% 58.33%, 60% 58.33%, 60% 83.33%, 40% 83.33%, 40% 58.33%, 20% 0);
+    /* A light bulb on a 10 by 14 grid: round glass on top, screw base below. */
+    --bulb: polygon(30% 0, 70% 0, 70% 7.14%, 80% 7.14%, 80% 14.29%, 90% 14.29%, 90% 21.43%,
+        100% 21.43%, 100% 50%, 90% 50%, 90% 57.14%, 80% 57.14%, 80% 64.29%, 70% 64.29%,
+        70% 92.86%, 60% 92.86%, 60% 100%, 40% 100%, 40% 92.86%, 30% 92.86%, 30% 64.29%,
+        20% 64.29%, 20% 57.14%, 10% 57.14%, 10% 50%, 0 50%, 0 21.43%, 10% 21.43%,
+        10% 14.29%, 20% 14.29%, 20% 7.14%, 30% 7.14%);
 }
 
 *,
@@ -46,7 +73,8 @@ blockquote,
 ul,
 ol,
 dl,
-dd {
+dd,
+fieldset {
     margin: 0;
 }
 
@@ -54,6 +82,16 @@ h1,
 h2,
 h3 {
     line-height: 1.2;
+}
+
+fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+legend {
+    padding: 0;
 }
 
 img {
@@ -104,7 +142,10 @@ a[href="#main"]:focus {
 
 /* Icons sit in light boxes, like the tab icons in NieR:Automata's menus. */
 body > header img,
-section > h2 img {
+section > h2 img,
+main > aside > h2 img,
+main > figure > figcaption img,
+main > nav[aria-label="Timeline"] img {
     width: 2rem;
     height: 2rem;
     flex: none;
@@ -144,7 +185,7 @@ body > header a {
     gap: 0.25rem;
     height: 100%;
     padding: 0.5rem 0.25rem;
-    background: var(--panel);
+    background: var(--sweep), var(--panel);
     color: var(--ink);
     font-size: 0.75rem;
     line-height: 1.25;
@@ -159,7 +200,7 @@ body > header time {
 
 body > header a:hover,
 body > header a[aria-current="page"] {
-    background: var(--ink);
+    background-size: 100% 100%;
     color: var(--paper);
 }
 
@@ -173,6 +214,7 @@ main {
     padding-block: 2.5rem 4rem;
 }
 
+/* A faint offset echo behind the title, like the headings in NieR:Automata's menus. */
 main > h1 {
     display: flex;
     flex-wrap: wrap;
@@ -180,6 +222,7 @@ main > h1 {
     gap: 0 1rem;
     font-size: 2.25rem;
     line-height: 1.1;
+    text-shadow: 0.04em 0.14em 0 rgb(59 55 43 / 0.12);
     text-transform: uppercase;
 }
 
@@ -190,6 +233,7 @@ main > h1 span {
     color: var(--ink-soft);
     font-size: 1rem;
     font-weight: normal;
+    text-shadow: none;
     text-transform: none;
 }
 
@@ -216,25 +260,32 @@ main > h1 + p::after {
     content: "";
 }
 
-main > nav ul {
+main > nav[aria-label="On this page"] ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.75rem;
+    gap: 0.25rem 1rem;
     margin-top: 1.5rem;
-    padding: 0.75rem 0;
+    padding: 0.5rem 0;
     border-block: 2px solid var(--ink);
     list-style: none;
 }
 
-main > nav a {
+main > nav[aria-label="On this page"] a {
+    display: block;
+    padding: 0.25rem 0.5rem;
+    background: var(--sweep);
     color: var(--ink-soft);
     font-size: 1.125rem;
     text-decoration: none;
 }
 
-main > nav a:hover {
-    color: var(--ink);
-    text-decoration: underline;
+main > nav[aria-label="On this page"] li:first-child a {
+    margin-left: -0.5rem;
+}
+
+main > nav[aria-label="On this page"] a:hover {
+    background-size: 100% 100%;
+    color: var(--paper);
 }
 
 main > section {
@@ -261,39 +312,95 @@ section > h2 {
     margin-top: 0.75rem;
 }
 
-/* GenAI attribution: Claude (Anthropic) drafted the overview window, the quotation and the crafting-style recipe figure. */
-#overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding-bottom: 1.5rem;
+/* GenAI attribution: Claude (Anthropic) drafted the shared window panels, their title bars and the hover effect that selects them. */
+#overview,
+main > aside,
+main > aside ~ section,
+main > figure {
     border: 2px solid var(--ink);
     background: var(--panel);
     box-shadow: var(--px) var(--px) 0 var(--shadow);
 }
 
-#overview > :not(h2) {
-    margin-inline: var(--inset);
-}
-
 /* Title bars end in stripes, like the windows in classic pixel-art game interfaces. */
 #overview > h2,
-#timeline h3 {
+#timeline h3,
+main > aside > h2,
+main > aside ~ section > h2,
+main > figure > figcaption {
     padding: 0.5rem var(--inset);
     background: var(--ink);
     color: var(--paper);
 }
 
 #overview > h2::after,
-#timeline h3::after {
+#timeline h3::after,
+main > aside > h2::after,
+main > aside ~ section > h2::after,
+main > figure > figcaption::after,
+#side-quest h3::after {
     flex: 1;
     height: 0.75rem;
-    background: repeating-linear-gradient(var(--paper) 0 2px, transparent 2px 4px);
+    background: var(--stripes);
     opacity: 0.4;
     content: "";
 }
 
-#overview blockquote {
+/* Hovering a window selects it: a rust marker grows down its left edge and the window lifts slightly. */
+#overview,
+#timeline article,
+main > aside,
+main > aside ~ section,
+main > figure {
+    position: relative;
+}
+
+#overview::before,
+#timeline article::before,
+main > aside::before,
+main > aside ~ section::before,
+main > figure::before {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: calc(-2px - 0.625rem);
+    width: var(--px);
+    background: var(--rust);
+    transform-origin: top;
+    scale: 1 0;
+    content: "";
+}
+
+#overview:hover::before,
+#timeline article:hover::before,
+main > aside:hover::before,
+main > aside ~ section:hover::before,
+main > figure:hover::before {
+    scale: 1 1;
+}
+
+#overview:hover > h2::after,
+#timeline article:hover h3::after,
+main > aside:hover > h2::after,
+main > aside ~ section:hover > h2::after,
+main > figure:hover > figcaption::after {
+    opacity: 0.75;
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the overview window, the quotation and the crafting-style recipe figure. */
+#overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+}
+
+#overview > :not(h2) {
+    margin-inline: var(--inset);
+}
+
+#overview blockquote,
+main > aside ~ section > aside {
     padding: 0.75rem 1rem;
     border-left: var(--px) solid var(--rust);
     background: var(--paper);
@@ -314,19 +421,18 @@ section > h2 {
     text-align: right;
 }
 
-#overview figure {
+#overview figure,
+#side-quest figure {
     display: grid;
     justify-items: center;
     gap: 1rem;
     padding: 1rem 0.75rem 0.75rem;
     border: 2px solid var(--ink);
-    background:
-        linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 1rem 1rem,
-        linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 1rem 1rem,
-        var(--paper);
+    background: var(--grid), var(--paper);
 }
 
-#overview figure ul {
+#overview figure ul,
+#side-quest figure ul {
     --operator-gap: 1.5rem;
     display: grid;
     grid-template-columns: repeat(2, auto);
@@ -335,7 +441,8 @@ section > h2 {
     list-style: none;
 }
 
-#overview figure li {
+#overview figure li,
+#side-quest figure li {
     position: relative;
     display: grid;
     grid-template-rows: 5rem auto;
@@ -344,10 +451,12 @@ section > h2 {
     gap: 0.5rem;
     isolation: isolate;
     font-size: 0.875rem;
+    text-align: center;
     text-transform: uppercase;
 }
 
-#overview figure img {
+#overview figure img,
+#side-quest figure img {
     grid-area: 1 / 1;
     margin-inline: 0.5rem;
 }
@@ -361,20 +470,20 @@ section > h2 {
 }
 
 /* The inventory slot behind each sprite, with a bevelled edge. */
-#overview figure li::after {
+#overview figure li::after,
+#side-quest figure li::after {
     z-index: -1;
     grid-area: 1 / 1;
     place-self: stretch;
     min-width: 5rem;
     background: var(--slot);
-    box-shadow:
-        inset 3px 3px 0 rgb(59 55 43 / 0.35),
-        inset -3px -3px 0 rgb(255 255 255 / 0.35);
+    box-shadow: var(--sunken);
     content: "";
 }
 
 /* Each operator is centred in the gap before its slot. */
-#overview figure li + li::before {
+#overview figure li + li::before,
+#side-quest figure li + li::before {
     position: absolute;
     top: 2.5rem;
     right: 100%;
@@ -386,11 +495,13 @@ section > h2 {
     content: "+";
 }
 
-#overview figure li:last-child::before {
+#overview figure li:last-child::before,
+#side-quest figure li:last-child::before {
     content: "=";
 }
 
-#overview figcaption {
+#overview figcaption,
+#side-quest figcaption {
     max-width: 30ch;
     color: var(--ink-soft);
     font-size: 0.875rem;
@@ -513,15 +624,17 @@ section > h2 {
     font-size: 0.8125rem;
 }
 
-/* Chunky pixel buttons that press in when clicked. */
-#timeline article footer > a {
+/* Chunky pixel buttons that fill from the left on hover and press in when clicked. */
+#timeline article footer > a,
+main > aside ~ section > fieldset > p a,
+main > figure > p a {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
     min-height: 2.75rem;
     padding: 0.5rem 1rem;
     border: 2px solid var(--ink);
-    background: var(--paper);
+    background: var(--sweep), var(--paper);
     box-shadow: var(--px) var(--px) 0 var(--ink);
     color: var(--ink);
     font-size: 0.875rem;
@@ -530,22 +643,29 @@ section > h2 {
 }
 
 /* A play arrow drawn on a 4 by 7 pixel grid. */
-#timeline article footer > a::after {
+#timeline article footer > a::after,
+main > aside ~ section > fieldset > p a::after,
+main > figure > p a::after,
+main > nav[aria-label="Timeline"] a[rel="next"]::after,
+main > nav[aria-label="Timeline"] a[rel="prev"]::before {
+    flex: none;
     width: 0.5rem;
     height: 0.875rem;
     background: currentColor;
-    clip-path: polygon(0 0, 25% 0, 25% 14.29%, 50% 14.29%, 50% 28.57%, 75% 28.57%,
-        75% 42.86%, 100% 42.86%, 100% 57.14%, 75% 57.14%, 75% 71.43%, 50% 71.43%,
-        50% 85.71%, 25% 85.71%, 25% 100%, 0 100%);
+    clip-path: var(--arrow);
     content: "";
 }
 
-#timeline article footer > a:hover {
-    background: var(--ink);
+#timeline article footer > a:hover,
+main > aside ~ section > fieldset > p a:hover,
+main > figure > p a:hover {
+    background-size: 100% 100%;
     color: var(--paper);
 }
 
-#timeline article footer > a:active {
+#timeline article footer > a:active,
+main > aside ~ section > fieldset > p a:active,
+main > figure > p a:active {
     box-shadow: none;
     transform: translate(var(--px), var(--px));
 }
@@ -558,10 +678,7 @@ section > h2 {
     gap: 0.75rem;
     padding: 1.25rem 1rem 1rem;
     border: 2px solid var(--ink);
-    background:
-        linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 1rem 1rem,
-        linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 1rem 1rem,
-        var(--paper);
+    background: var(--grid), var(--paper);
     perspective: 30rem;
 }
 
@@ -595,7 +712,8 @@ section > h2 {
     font-size: 0.875rem;
 }
 
-#specs caption {
+#specs caption,
+#in-the-wild caption {
     padding: 0.5rem 1rem;
     background: var(--ink);
     color: var(--paper);
@@ -648,7 +766,1007 @@ section > h2 {
     font-size: 0.8125rem;
 }
 
-/* GenAI attribution: Claude (Anthropic) drafted the footer and credits layout. */
+/* GenAI attribution: Claude (Anthropic) drafted the chip-page status panel, its spinning chip, stat bars and level list. */
+main > aside {
+    display: grid;
+    align-content: start;
+    margin-top: 2rem;
+}
+
+main > aside > h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+}
+
+/* The chip turns slowly in its display case, like a collectible in an item viewer. */
+main > aside figure {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1rem 0.625rem;
+    border-bottom: 2px solid var(--ink);
+    background: var(--grid), var(--paper);
+    perspective: 30rem;
+}
+
+main > aside figure img {
+    grid-row: 1;
+    width: 7rem;
+}
+
+/* A shadow under the chip that narrows as the chip turns side-on. */
+main > aside figure::after {
+    grid-row: 2;
+    width: 4.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--shadow);
+    content: "";
+}
+
+main > aside figcaption {
+    grid-row: 3;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Name and level, like the "2B ... Lv 1" line in NieR's status window. */
+main > aside > p:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin: 0.75rem var(--inset) 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--line);
+    font-size: 1.125rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+main > aside > p:first-of-type span {
+    color: var(--rust);
+}
+
+main > aside dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0.75rem var(--inset) 0;
+    font-size: 0.8125rem;
+}
+
+main > aside dt {
+    color: var(--ink-soft);
+    text-transform: uppercase;
+}
+
+main > aside dd {
+    display: grid;
+    grid-column: 2 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    text-align: right;
+}
+
+main > aside dd:first-of-type {
+    display: block;
+}
+
+/* Stat bars are meters drawn as rows of pixels. Browsers style meters through their own pseudo-elements. */
+main > aside meter {
+    width: 100%;
+    height: 0.875rem;
+    border: 2px solid var(--ink);
+    background: var(--slot);
+    appearance: none;
+}
+
+main > aside meter::-webkit-meter-bar {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+main > aside meter::-webkit-meter-optimum-value {
+    background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 6px);
+}
+
+main > aside meter::-moz-meter-bar {
+    background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 6px);
+}
+
+main > aside > p:last-of-type {
+    margin: 0.625rem var(--inset) 0;
+    color: var(--ink-soft);
+    font-size: 0.6875rem;
+}
+
+main > aside nav {
+    margin-top: 0.875rem;
+    padding: 0.75rem var(--inset) 1rem;
+    border-top: 2px solid var(--ink);
+}
+
+main > aside h3 {
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+}
+
+/* The list leaves room on its left for NieR's selection cursor. */
+main > aside ol {
+    display: grid;
+    gap: var(--px);
+    padding: 0 0 0 1rem;
+    list-style: none;
+    counter-reset: level;
+}
+
+main > aside li {
+    position: relative;
+    counter-increment: level;
+}
+
+main > aside li a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+    background: var(--sweep);
+    font-size: 0.875rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+main > aside li a::before {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    content: counter(level, decimal-leading-zero);
+}
+
+main > aside li a::after {
+    margin-left: auto;
+    color: var(--rust);
+}
+
+main > aside li a:hover {
+    background-size: 100% 100%;
+    color: var(--paper);
+}
+
+main > aside li a:hover::before {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* A level stays locked until the checkpoint of the level before it is cleared. */
+main:not(:has(> section:nth-of-type(1) [value="correct"]:checked)) > aside li:nth-child(n + 2) a,
+main:not(:has(> section:nth-of-type(2) [value="correct"]:checked)) > aside li:nth-child(n + 3) a,
+main:not(:has(> section:nth-of-type(3) [value="correct"]:checked)) > aside li:nth-child(n + 4) a {
+    background: none;
+    color: var(--line);
+    cursor: not-allowed;
+}
+
+main:not(:has(> section:nth-of-type(1) [value="correct"]:checked)) > aside li:nth-child(n + 2) a::before,
+main:not(:has(> section:nth-of-type(2) [value="correct"]:checked)) > aside li:nth-child(n + 3) a::before,
+main:not(:has(> section:nth-of-type(3) [value="correct"]:checked)) > aside li:nth-child(n + 4) a::before {
+    width: 1.25rem;
+    height: 1.5rem;
+    margin-inline: 0.25rem;
+    background: var(--line);
+    clip-path: var(--padlock);
+    content: "";
+}
+
+/* Cleared levels earn a star. */
+main:has(> section:nth-of-type(1) [value="correct"]:checked) > aside li:nth-child(1) a::after,
+main:has(> section:nth-of-type(2) [value="correct"]:checked) > aside li:nth-child(2) a::after,
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > aside li:nth-child(3) a::after {
+    content: "★";
+}
+
+/* The current level, the first one not yet cleared, stays selected with the cursor beside it. */
+main:not(:has(> section:nth-of-type(1) [value="correct"]:checked)) > aside li:nth-child(1) a,
+main:has(> section:nth-of-type(1) [value="correct"]:checked):not(:has(> section:nth-of-type(2) [value="correct"]:checked)) > aside li:nth-child(2) a,
+main:has(> section:nth-of-type(2) [value="correct"]:checked):not(:has(> section:nth-of-type(3) [value="correct"]:checked)) > aside li:nth-child(3) a,
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > aside li:nth-child(4) a {
+    background-size: 100% 100%;
+    color: var(--paper);
+}
+
+main:not(:has(> section:nth-of-type(1) [value="correct"]:checked)) > aside li:nth-child(1)::before,
+main:has(> section:nth-of-type(1) [value="correct"]:checked):not(:has(> section:nth-of-type(2) [value="correct"]:checked)) > aside li:nth-child(2)::before,
+main:has(> section:nth-of-type(2) [value="correct"]:checked):not(:has(> section:nth-of-type(3) [value="correct"]:checked)) > aside li:nth-child(3)::before,
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > aside li:nth-child(4)::before {
+    position: absolute;
+    top: 50%;
+    left: -1rem;
+    width: 0.5rem;
+    height: 0.875rem;
+    margin-top: -0.4375rem;
+    background: var(--rust);
+    clip-path: var(--arrow);
+    content: "";
+}
+
+main:not(:has(> section:nth-of-type(1) [value="correct"]:checked)) > aside li:nth-child(1) a::before,
+main:has(> section:nth-of-type(1) [value="correct"]:checked):not(:has(> section:nth-of-type(2) [value="correct"]:checked)) > aside li:nth-child(2) a::before,
+main:has(> section:nth-of-type(2) [value="correct"]:checked):not(:has(> section:nth-of-type(3) [value="correct"]:checked)) > aside li:nth-child(3) a::before,
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > aside li:nth-child(4) a::before {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the level windows, their locked state and the checkpoints that unlock them. */
+main > aside ~ section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+}
+
+main > aside ~ section > :not(h2) {
+    margin-inline: var(--inset);
+}
+
+main > aside ~ section > p {
+    max-width: 65ch;
+}
+
+main > aside ~ section > aside strong {
+    color: var(--rust);
+    text-transform: uppercase;
+}
+
+/* A locked level shows only its title bar, with a padlock in place of its icon. */
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section {
+    padding-bottom: 0;
+    border-style: dashed;
+    background: transparent;
+    box-shadow: none;
+    translate: none;
+    cursor: not-allowed;
+}
+
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > :not(h2),
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > h2 img,
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section::before {
+    display: none;
+}
+
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > h2 {
+    background: var(--ink-soft);
+}
+
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > h2::before {
+    flex: none;
+    height: 2rem;
+    aspect-ratio: 5 / 6;
+    background: var(--paper);
+    clip-path: var(--padlock);
+    content: "";
+}
+
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section::after {
+    padding: 0.875rem var(--inset);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    content: "Locked. Clear the checkpoint above to open this level.";
+}
+
+/* The checkpoint: a question with three answers, styled like a game dialogue box. */
+main > aside ~ section > fieldset {
+    display: grid;
+    gap: var(--px);
+    padding-bottom: 0.75rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+main > aside ~ section > fieldset > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0 0.75rem;
+    font-weight: bold;
+}
+
+main > aside ~ section > fieldset > legend strong {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 -0.75rem 0.75rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+main > aside ~ section > fieldset > legend img {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 1px;
+    background: var(--paper);
+}
+
+main > aside ~ section > fieldset > label {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-inline: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--sweep);
+    cursor: pointer;
+}
+
+main > aside ~ section > fieldset > label:hover {
+    background-size: 100% 100%;
+    color: var(--paper);
+}
+
+/* Each answer has a diamond for a radio button, empty until it is chosen. */
+main > aside ~ section > fieldset input {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: 0 0.125rem;
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+    appearance: none;
+    rotate: 45deg;
+}
+
+main > aside ~ section > fieldset input:checked {
+    background: currentColor;
+}
+
+main > aside ~ section > fieldset input:focus-visible {
+    outline: none;
+}
+
+main > aside ~ section > fieldset > label:has(:focus-visible) {
+    outline: 3px dashed var(--rust);
+    outline-offset: -3px;
+}
+
+main > aside ~ section > fieldset > label:has(:checked:not([value="correct"])) {
+    color: var(--rust);
+    text-decoration: line-through;
+}
+
+main > aside ~ section > fieldset > label:has([value="correct"]:checked) {
+    background-size: 100% 100%;
+    color: var(--paper);
+}
+
+/* Once the right answer is chosen, the other answers fold away so the level stays unlocked. */
+main > aside ~ section > fieldset:has([value="correct"]:checked) > label:not(:has(:checked)),
+main > aside ~ section > fieldset > p {
+    display: none;
+}
+
+main > aside ~ section > fieldset:has(:checked:not([value="correct"])) > p:first-of-type {
+    display: block;
+    margin: 0.5rem 0.75rem 0;
+    color: var(--rust);
+    font-size: 0.875rem;
+}
+
+main > aside ~ section > fieldset:has([value="correct"]:checked) > p:last-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin: 0.75rem 0.75rem 0;
+    font-size: 0.875rem;
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the interactive die map: select a block to read about that part. */
+#inside figure {
+    display: grid;
+    gap: 1rem;
+}
+
+/* The die: dark silicon ringed with bond pads, with each part a raised block. */
+#inside figure > fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(3.5rem, auto);
+    gap: 0.375rem;
+    padding: 0.5rem 1.25rem 1.25rem;
+    border: 2px solid var(--ink);
+    background:
+        repeating-linear-gradient(90deg, var(--line) 0 0.375rem, transparent 0.375rem 0.875rem) left 1rem top 0.375rem / calc(100% - 2rem) 0.375rem no-repeat,
+        repeating-linear-gradient(90deg, var(--line) 0 0.375rem, transparent 0.375rem 0.875rem) left 1rem bottom 0.375rem / calc(100% - 2rem) 0.375rem no-repeat,
+        repeating-linear-gradient(var(--line) 0 0.375rem, transparent 0.375rem 0.875rem) left 0.375rem top 1rem / 0.375rem calc(100% - 2rem) no-repeat,
+        repeating-linear-gradient(var(--line) 0 0.375rem, transparent 0.375rem 0.875rem) right 0.375rem top 1rem / 0.375rem calc(100% - 2rem) no-repeat,
+        var(--die);
+}
+
+#inside figure legend {
+    float: left;
+    grid-column: 1 / -1;
+    padding-top: 0.375rem;
+    color: var(--paper);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#inside figure label {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 0.5rem 0.125rem;
+    background: var(--sweep-light), var(--slot);
+    box-shadow: var(--raised);
+    font-size: 0.6875rem;
+    font-weight: bold;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    cursor: pointer;
+}
+
+#inside figure label:last-of-type {
+    grid-column: 1 / -1;
+}
+
+#inside figure small {
+    color: var(--ink-soft);
+    font-size: 0.625rem;
+    font-weight: normal;
+    text-transform: none;
+}
+
+/* The radio buttons stay in the page for keyboards and screen readers but are drawn as the blocks themselves. */
+#inside figure input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#inside figure label:hover {
+    background-size: 100% 100%;
+}
+
+#inside figure label:has(:checked) {
+    background-size: 100% 100%;
+    box-shadow: inset 0 0 0 3px var(--rust);
+}
+
+#inside figure label:has(:focus-visible) {
+    outline: 3px dashed var(--paper);
+    outline-offset: 2px;
+}
+
+/* The selected part's name and description, like the detail pane of NieR's item menu. */
+#inside dl {
+    align-self: start;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+#inside dt,
+#inside dd {
+    display: none;
+}
+
+#inside dt {
+    padding: 0.375rem 0.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#inside dd {
+    padding: 0.75rem;
+}
+
+#inside figure:has(label:nth-of-type(1) :checked) :is(dt, dd):nth-of-type(1),
+#inside figure:has(label:nth-of-type(2) :checked) :is(dt, dd):nth-of-type(2),
+#inside figure:has(label:nth-of-type(3) :checked) :is(dt, dd):nth-of-type(3),
+#inside figure:has(label:nth-of-type(4) :checked) :is(dt, dd):nth-of-type(4),
+#inside figure:has(label:nth-of-type(5) :checked) :is(dt, dd):nth-of-type(5),
+#inside figure:has(label:nth-of-type(6) :checked) :is(dt, dd):nth-of-type(6),
+#inside figure:has(label:nth-of-type(7) :checked) :is(dt, dd):nth-of-type(7) {
+    display: block;
+}
+
+#inside figcaption {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the Simon illustration on the TMS1000 page and the level-up tables on the later pages. */
+#in-the-wild figure {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem 1rem;
+    border: 2px solid var(--ink);
+    background: var(--grid), var(--paper);
+}
+
+/* Simon's four buttons are quarter circles around a dark centre. Their names stay readable to screen readers only. */
+#in-the-wild figure ul {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 5rem);
+    grid-template-rows: repeat(2, 5rem);
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    list-style: none;
+}
+
+#in-the-wild figure ul::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4rem;
+    height: 4rem;
+    margin: -2rem 0 0 -2rem;
+    border: 0.375rem solid var(--ink);
+    border-radius: 50%;
+    background: var(--panel);
+    content: "";
+}
+
+#in-the-wild figure li {
+    overflow: hidden;
+    color: transparent;
+    font-size: 0;
+}
+
+#in-the-wild figure li:nth-child(1) {
+    border-radius: 100% 0 0;
+    background: #5e7a45;
+}
+
+#in-the-wild figure li:nth-child(2) {
+    border-radius: 0 100% 0 0;
+    background: var(--rust);
+}
+
+#in-the-wild figure li:nth-child(3) {
+    border-radius: 0 0 0 100%;
+    background: #a4822c;
+}
+
+#in-the-wild figure li:nth-child(4) {
+    border-radius: 0 0 100%;
+    background: #3d5674;
+}
+
+#in-the-wild figure li:hover {
+    filter: brightness(1.6) saturate(1.2);
+}
+
+#in-the-wild figcaption {
+    max-width: 36ch;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+#in-the-wild figure:has(table) {
+    display: block;
+    overflow-x: auto;
+    padding: 0;
+    background: var(--paper);
+}
+
+#in-the-wild table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+#in-the-wild th,
+#in-the-wild td {
+    padding: 0.5rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+#in-the-wild thead th {
+    border-bottom: 2px solid var(--ink);
+    text-transform: uppercase;
+}
+
+#in-the-wild tbody tr + tr > * {
+    border-top: 2px dotted var(--line);
+}
+
+#in-the-wild tbody th {
+    color: var(--ink-soft);
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+#in-the-wild td:last-child {
+    font-weight: bold;
+}
+
+#in-the-wild tbody tr:hover > * {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the side-quest card: crafting recipe, objectives and reward. */
+#side-quest article {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+#side-quest article > :not(h3) {
+    margin-inline: 0.75rem;
+}
+
+#side-quest h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+#side-quest figure {
+    background: var(--grid), var(--panel);
+}
+
+#side-quest figure ul {
+    --operator-gap: 1.25rem;
+}
+
+#side-quest figure li {
+    grid-template-rows: 4rem auto;
+    font-size: 0.75rem;
+}
+
+#side-quest figure li::after {
+    min-width: 4rem;
+}
+
+#side-quest figure li + li::before {
+    top: 2rem;
+}
+
+#side-quest figure img {
+    width: 2.25rem;
+}
+
+#side-quest figure img[src*="chips/"] {
+    width: 3.5rem;
+}
+
+/* The finished item sits in a highlighted slot. */
+#side-quest figure li:last-child::after {
+    background: var(--panel);
+    box-shadow: inset 0 0 0 3px var(--rust);
+}
+
+#side-quest ol {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* Quest objectives get empty boxes, like a quest log. */
+#side-quest ol li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+}
+
+#side-quest ol li::before {
+    color: var(--rust);
+    content: "□";
+}
+
+#side-quest article > p {
+    padding: 0.5rem 0.75rem;
+    border: 2px dashed var(--rust);
+    font-size: 0.875rem;
+}
+
+#side-quest article > p strong {
+    color: var(--rust);
+    text-transform: uppercase;
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the closing circuit. Each cleared checkpoint closes a switch, and once every level is open the current reaches the bulb and it lights. */
+main > figure {
+    margin-top: 3rem;
+}
+
+main > figure > figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* The board: dark and dotted with vias, with one trace from the chip to the bulb. */
+main > figure ol {
+    --wire: 4rem;
+    --unit: 3px;
+    --switch: 2.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 0 0.875rem;
+    isolation: isolate;
+    background:
+        radial-gradient(rgb(255 255 255 / 0.1) 0 1px, transparent 1.5px) 0 0 / 0.75rem 0.75rem,
+        var(--die);
+    list-style: none;
+}
+
+/* The trace, and the live part of it, which reaches from the chip to the next open switch. */
+main > figure ol::before,
+main > figure ol::after {
+    position: absolute;
+    top: var(--wire);
+    left: 10%;
+    height: 4px;
+    margin-top: -2px;
+    content: "";
+}
+
+main > figure ol::before {
+    right: 10%;
+    background: var(--line);
+}
+
+main > figure ol::after {
+    width: 20%;
+    background: var(--glow);
+}
+
+main > figure li {
+    position: relative;
+    z-index: 1;
+    padding: calc(var(--wire) + 1.25rem) 0.125rem 0;
+    color: var(--slot);
+    font-size: 0.625rem;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* The chip sits in a socket at the start of the trace. */
+main > figure li img {
+    position: absolute;
+    top: calc(var(--wire) - 1.25rem);
+    left: 50%;
+    width: 2.5rem;
+    padding: 0.125rem;
+    border: 2px solid var(--ink);
+    background: var(--panel);
+    translate: -50% 0;
+}
+
+/* Each switch is two pads and a lever that swings shut when its level's checkpoint is cleared. */
+main > figure li:nth-child(n + 2):nth-child(-n + 4)::after {
+    position: absolute;
+    top: calc(var(--wire) - 0.375rem);
+    left: 50%;
+    width: var(--switch);
+    height: 0.75rem;
+    margin-left: calc(var(--switch) / -2);
+    background:
+        linear-gradient(var(--pad) 0 0) left center / 0.5rem 0.5rem no-repeat,
+        linear-gradient(var(--pad) 0 0) right center / 0.5rem 0.5rem no-repeat,
+        var(--die);
+    content: "";
+}
+
+main > figure li:nth-child(n + 2):nth-child(-n + 4)::before {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--wire) - 2px);
+    left: calc(50% - var(--switch) / 2 + 0.25rem);
+    width: calc(var(--switch) - 0.5rem);
+    height: 4px;
+    background: var(--slot);
+    transform-origin: left center;
+    rotate: -35deg;
+    content: "";
+}
+
+/* The bulb stands on the end of the trace, dark until the circuit is complete. */
+main > figure li:last-child::before {
+    --glass: var(--slot);
+    position: absolute;
+    top: calc(var(--wire) - 14 * var(--unit));
+    left: 50%;
+    width: calc(10 * var(--unit));
+    height: calc(14 * var(--unit));
+    margin-left: calc(-5 * var(--unit));
+    background:
+        linear-gradient(var(--glass) 0 64.29%, transparent 64.29%),
+        repeating-linear-gradient(var(--line) 0 var(--unit), var(--ink-soft) var(--unit) calc(2 * var(--unit)));
+    clip-path: var(--bulb);
+    content: "";
+}
+
+/* Its glow, waiting behind the glass. */
+main > figure li:last-child::after {
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--wire) - 20.5 * var(--unit));
+    left: 50%;
+    width: calc(22 * var(--unit));
+    height: calc(22 * var(--unit));
+    margin-left: calc(-11 * var(--unit));
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(242 193 78 / 0.9), rgb(242 193 78 / 0.3) 60%, transparent);
+    opacity: 0;
+    content: "";
+}
+
+main > figure > p {
+    padding: 0.75rem var(--inset);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+}
+
+/* A banner replaces the instructions once the bulb is lit. */
+main > figure > p:last-of-type {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+}
+
+main > figure > p strong {
+    text-transform: uppercase;
+}
+
+main > figure > p strong::before {
+    margin-right: 0.5rem;
+    color: var(--glow);
+    content: "★";
+}
+
+/* Clearing a checkpoint closes its switch, and the live trace reaches the next one. */
+main:has(> section:nth-of-type(1) [value="correct"]:checked) > figure li:nth-child(2)::before,
+main:has(> section:nth-of-type(2) [value="correct"]:checked) > figure li:nth-child(3)::before,
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:nth-child(4)::before {
+    background: var(--glow);
+    rotate: 0deg;
+}
+
+main:has(> section:nth-of-type(1) [value="correct"]:checked) > figure ol::after {
+    width: 40%;
+}
+
+main:has(> section:nth-of-type(2) [value="correct"]:checked) > figure ol::after {
+    width: 60%;
+}
+
+/* With every level open the circuit is complete: current flows and the bulb lights. */
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure ol::after {
+    width: 80%;
+    background: repeating-linear-gradient(90deg, var(--glow) 0 0.75rem, var(--glow-dim) 0.75rem 1.5rem);
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child {
+    color: var(--glow);
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child::before {
+    --glass: var(--glow);
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child::after {
+    opacity: 1;
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure > p:first-of-type {
+    display: none;
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure > p:last-of-type {
+    display: flex;
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the help bar at the foot of each chip page, modelled on NieR's button-prompt bar. */
+main > nav[aria-label="Timeline"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 3rem;
+    padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-left-width: 0.5rem;
+    background: var(--panel);
+    box-shadow: inset 4px 0 0 var(--panel), inset 6px 0 0 var(--ink), var(--px) var(--px) 0 var(--shadow);
+}
+
+main > nav[aria-label="Timeline"] p {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+}
+
+main > nav[aria-label="Timeline"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+main > nav[aria-label="Timeline"] a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--sweep);
+    font-size: 0.875rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+main > nav[aria-label="Timeline"] a:hover {
+    background-size: 100% 100%;
+    color: var(--paper);
+}
+
+main > nav[aria-label="Timeline"] img {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+main > nav[aria-label="Timeline"] a[rel="prev"]::before {
+    scale: -1 1;
+}
+
+/* GenAI attribution: Claude (Anthropic) drafted the footer, credits and sources layout. */
 body > footer {
     display: grid;
     gap: 0.75rem 2rem;
@@ -672,6 +1790,17 @@ body > footer dt {
     margin-top: 0.5rem;
     color: var(--ink-soft);
     text-transform: uppercase;
+}
+
+body > footer ul {
+    display: grid;
+    gap: 0.375rem;
+    padding-left: 1.5rem;
+}
+
+body > footer li::marker {
+    color: var(--rust);
+    content: "◆  ";
 }
 
 /* GenAI attribution: Claude (Anthropic) drafted the font loading, animations and responsive layouts below. */
@@ -703,6 +1832,83 @@ body > footer dt {
     }
 }
 
+@keyframes spin-shadow {
+    50% {
+        scale: 0.2 1;
+    }
+}
+
+@keyframes nudge {
+    to {
+        translate: 0.25rem 0;
+    }
+}
+
+@keyframes stripes {
+    to {
+        background-position: 0 -4px;
+    }
+}
+
+@keyframes level-in {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+@keyframes unlock-flash {
+    from {
+        background-color: var(--paper);
+        color: var(--ink);
+    }
+}
+
+@keyframes detail-in {
+    from {
+        opacity: 0;
+        translate: 0.5rem 0;
+    }
+}
+
+@keyframes simon {
+    0%,
+    18% {
+        filter: brightness(1.7) saturate(1.2);
+    }
+
+    24%,
+    100% {
+        filter: none;
+    }
+}
+
+@keyframes current {
+    to {
+        background-position: 1.5rem 0;
+    }
+}
+
+@keyframes glow {
+    to {
+        opacity: 0.7;
+        scale: 1.15;
+    }
+}
+
+/* On the narrowest phones the die map keeps two equal columns; from here the first part becomes a big block. */
+@media (min-width: 23rem) {
+    #inside figure > fieldset {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #inside figure label:first-of-type {
+        grid-row: span 2;
+        grid-column: span 2;
+        font-size: 1rem;
+    }
+}
+
 @media (min-width: 36rem) {
     #timeline > ol > li {
         grid-template-columns: var(--stop) minmax(0, 1fr) 11rem;
@@ -711,6 +1917,54 @@ body > footer dt {
     #timeline figure {
         grid-area: 1 / 3;
         align-self: start;
+    }
+
+    /* The status window splits into the chip on the left and its stats on the right. */
+    main > aside {
+        grid-template-columns: 12rem minmax(0, 1fr);
+    }
+
+    main > aside > h2,
+    main > aside nav {
+        grid-column: 1 / -1;
+    }
+
+    main > aside figure {
+        grid-row: 2 / span 3;
+        align-content: center;
+        border-right: 2px solid var(--ink);
+        border-bottom: 0;
+    }
+
+    main > aside ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+
+    #side-quest figure ul {
+        grid-template-columns: repeat(5, auto);
+        padding-left: 0;
+    }
+
+    #in-the-wild figure ul {
+        grid-template-columns: repeat(2, 6rem);
+        grid-template-rows: repeat(2, 6rem);
+    }
+
+    main > figure ol {
+        --wire: 5.25rem;
+        --unit: 4px;
+        --switch: 3.25rem;
+    }
+
+    main > figure li {
+        font-size: 0.75rem;
+    }
+
+    main > figure li img {
+        top: calc(var(--wire) - 2.375rem);
+        width: 4.75rem;
+        padding: 0.25rem;
     }
 }
 
@@ -741,7 +1995,7 @@ body > footer dt {
         font-size: 1.25rem;
     }
 
-    main > nav a {
+    main > nav[aria-label="On this page"] a {
         font-size: 1.5rem;
     }
 
@@ -784,12 +2038,43 @@ body > footer dt {
         width: 11rem;
     }
 
+    /* The die map and its detail pane sit side by side. */
+    #inside figure {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    #inside figcaption {
+        grid-column: 1 / -1;
+    }
+
+    #inside figure label {
+        font-size: 0.8125rem;
+    }
+
+    #inside figure small {
+        font-size: 0.6875rem;
+    }
+
+    #inside figure label:first-of-type {
+        font-size: 1.125rem;
+    }
+
+    #in-the-wild table {
+        font-size: 0.875rem;
+    }
+
+    #in-the-wild th,
+    #in-the-wild td {
+        padding-inline: 0.75rem;
+    }
+
     body > footer {
         grid-template-columns: minmax(0, 1fr) auto;
     }
 
     body > footer h2,
-    body > footer dl {
+    body > footer dl,
+    body > footer ul {
         grid-column: 1 / -1;
     }
 
@@ -892,6 +2177,51 @@ body > footer dt {
     #specs tr > :first-child {
         width: 13rem;
     }
+
+    /* Chip pages become two columns: the levels on the left, the status window on the right. */
+    main:has(> aside) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 19rem;
+        column-gap: 2.5rem;
+        align-items: start;
+    }
+
+    main:has(> aside) > * {
+        grid-column: 1;
+    }
+
+    main > aside {
+        grid-row: 1 / span 8;
+        grid-column: 2;
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 0.5rem;
+    }
+
+    main > aside figure {
+        grid-row: auto;
+        border-right: 0;
+        border-bottom: 2px solid var(--ink);
+    }
+
+    main > aside ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #inside figure label {
+        font-size: 0.75rem;
+    }
+
+    #inside figure label:first-of-type {
+        font-size: 1rem;
+    }
+}
+
+/* The status window follows the reader down the page when the screen is tall enough to show all of it. */
+@media (min-width: 64rem) and (min-height: 46rem) {
+    main > aside {
+        position: sticky;
+        top: 1.5rem;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -907,5 +2237,119 @@ body > footer dt {
     #timeline > ol > li:hover img,
     #timeline > ol > li:focus-within img {
         animation: spin 1.2s steps(12);
+    }
+
+    /* Menu items fill smoothly from the left, and windows lift as they are selected. */
+    body > header a,
+    main > nav a,
+    main > aside li a,
+    main > aside ~ section > fieldset > label,
+    main > aside ~ section > fieldset > p a,
+    #timeline article footer > a,
+    main > figure > p a,
+    #inside figure label {
+        transition: background-size 0.3s var(--ease), color 0.3s var(--ease);
+    }
+
+    #overview,
+    #timeline article,
+    main > aside,
+    main > aside ~ section,
+    main > figure {
+        transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    #overview::before,
+    #timeline article::before,
+    main > aside::before,
+    main > aside ~ section::before,
+    main > figure::before {
+        transition: scale 0.35s var(--ease);
+    }
+
+    #overview:hover,
+    #timeline article:hover,
+    main > aside:hover,
+    main > aside ~ section:hover,
+    main > figure:hover {
+        box-shadow: calc(var(--px) + 3px) calc(var(--px) + 3px) 0 var(--shadow);
+        translate: -3px -3px;
+    }
+
+    #overview:hover > h2::after,
+    #timeline article:hover h3::after,
+    main > aside:hover > h2::after,
+    main > aside ~ section:hover > h2::after,
+    main > figure:hover > figcaption::after {
+        animation: stripes 0.5s linear infinite;
+    }
+
+    #specs tbody tr > *,
+    #in-the-wild tbody tr > * {
+        transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    /* The status chip spins slowly, and its shadow narrows as it turns side-on. */
+    main > aside figure img {
+        animation: spin 6s linear infinite;
+    }
+
+    main > aside figure::after {
+        animation: spin-shadow 3s ease-in-out infinite;
+    }
+
+    main > aside li::before {
+        animation: nudge 0.6s ease-in-out infinite alternate;
+    }
+
+    /* Unlocked content slides in, and the newly opened level's title bar flashes. */
+    main > aside ~ section > :not(h2) {
+        animation: level-in 0.6s var(--ease) both;
+    }
+
+    main > aside ~ section:has([value="correct"]:checked) + section > h2 {
+        animation: unlock-flash 0.9s var(--ease);
+    }
+
+    #inside :is(dt, dd) {
+        animation: detail-in 0.35s var(--ease);
+    }
+
+    /* Pointing at Simon plays a short sequence on its buttons. */
+    #in-the-wild figure:hover li {
+        animation: simon 3.2s steps(1) infinite;
+    }
+
+    #in-the-wild figure:hover li:nth-child(3) {
+        animation-delay: 0.8s;
+    }
+
+    #in-the-wild figure:hover li:nth-child(2) {
+        animation-delay: 1.6s;
+    }
+
+    #in-the-wild figure:hover li:nth-child(4) {
+        animation-delay: 2.4s;
+    }
+
+    /* Switches swing shut and the live trace grows; the bulb waits for the current to arrive before it lights. */
+    main > figure ol::after {
+        transition: width 0.8s var(--ease);
+    }
+
+    main > figure li:nth-child(n + 2):nth-child(-n + 4)::before {
+        transition: rotate 0.45s var(--ease), background-color 0.45s var(--ease);
+    }
+
+    main > figure li:last-child::after {
+        transition: opacity 0.6s var(--ease) 0.8s;
+    }
+
+    main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure ol::after {
+        animation: current 0.8s linear infinite;
+    }
+
+    main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child::after {
+        animation: glow 2.4s ease-in-out 1.4s infinite alternate;
     }
 }

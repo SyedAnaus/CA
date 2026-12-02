@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- The UCC GenAI Statement for this site is at the top of index.html. -->
+    <!-- GenAI attribution: Claude (Anthropic) drafted the page metadata, favicon and stylesheet links. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Level 4 of the Silicon Timeline: Espressif's ESP32 of 2016, with two 240 MHz cores, Wi-Fi and Bluetooth on one inexpensive chip.">
+    <title>ESP32 (2016) · Silicon Timeline</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- GenAI attribution: Claude (Anthropic) drafted the skip link and the main navigation, which lists the chips from oldest to newest. -->
+    <a href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html"><img src="images/icons/home.svg" alt="Home" width="24" height="24"></a></li>
+                <li><a href="tms1000.html"><img src="images/icons/calculator.svg" alt="" width="24" height="24">TMS1000 <time datetime="1974">1974</time></a></li>
+                <li><a href="intel-8051.html"><img src="images/icons/keyboard.svg" alt="" width="24" height="24">Intel 8051 <time datetime="1980">1980</time></a></li>
+                <li><a href="msp430.html"><img src="images/icons/battery-full.svg" alt="" width="24" height="24">MSP430 <time datetime="1992">1992</time></a></li>
+                <li><a href="esp32.html" aria-current="page"><img src="images/icons/wifi.svg" alt="" width="24" height="24">ESP32 <time datetime="2016">2016</time></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- GenAI attribution: Claude (Anthropic) drafted the page heading and introduction. -->
+        <h1>ESP32 <span>Level 4 · 2016</span></h1>
+        <p>Two 32-bit cores, Wi-Fi and Bluetooth on one inexpensive chip. The microcontroller could now talk to the internet.</p>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the status window: the spinning chip, its stats and the level list.
+             The stat bars compare the four chips on the scales explained in the note below them. -->
+        <aside>
+            <h2><img src="images/icons/chart-bar-big.svg" alt="" width="24" height="24">Status</h2>
+            <figure>
+                <img src="images/chips/esp32.png" alt="Pixel art of an ESP32 module covered by a silver metal shield" width="128" height="128">
+                <figcaption>Shielded Wi-Fi module</figcaption>
+            </figure>
+            <p>ESP32 <span>Lv 4</span></p>
+            <dl>
+                <dt>Maker</dt>
+                <dd>Espressif Systems</dd>
+                <dt>Data width</dt>
+                <dd><meter min="0" max="32" value="32" aria-hidden="true"></meter>2 × 32-bit</dd>
+                <dt>Clock</dt>
+                <dd><meter min="0" max="10" value="10" aria-hidden="true"></meter>240 MHz</dd>
+                <dt>RAM</dt>
+                <dd><meter min="0" max="10" value="10" aria-hidden="true"></meter>520 KB</dd>
+                <dt>Program</dt>
+                <dd><meter min="0" max="10" value="10" aria-hidden="true"></meter>16 MB max</dd>
+            </dl>
+            <p>A full bar matches the ESP32, the last chip on the timeline. Clock and memory bars use a log scale.</p>
+            <nav aria-label="Levels">
+                <h3>Levels</h3>
+                <ol>
+                    <li><a href="#power-on">Power on</a></li>
+                    <li><a href="#inside">Inside the chip</a></li>
+                    <li><a href="#in-the-wild">In the wild</a></li>
+                    <li><a href="#side-quest">Side quest</a></li>
+                </ol>
+            </nav>
+        </aside>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 1 and its checkpoint. -->
+        <section id="power-on">
+            <h2><img src="images/icons/power.svg" alt="" width="24" height="24">Level 1: Power on</h2>
+            <p>On 6 September 2016, at a press conference in Shanghai, Espressif Systems launched the ESP32: two 32-bit cores at up to 240 MHz, plus Wi-Fi and Bluetooth, all on one chip.</p>
+            <p>It was built for the internet of things, where everyday objects talk to each other and to your phone. Smart-home makers were already waiting: Xiaomi's smart-home team said many of its partner companies used Espressif chips.</p>
+            <aside>
+                <p><strong>Fact:</strong> At 240 MHz, the ESP32's clock ticks 600 times faster than the TMS1000's.</p>
+            </aside>
+            <fieldset>
+                <legend><strong><img src="images/icons/key.svg" alt="" width="24" height="24">Checkpoint</strong> What did the ESP32 add to the microcontroller?</legend>
+                <label><input type="radio" name="checkpoint-1" value="correct">Wi-Fi and Bluetooth, built in</label>
+                <label><input type="radio" name="checkpoint-1" value="four-bit">A 4-bit processor</label>
+                <label><input type="radio" name="checkpoint-1" value="window">A window for ultraviolet light</label>
+                <p>Not quite. That belongs to an earlier level of the timeline.</p>
+                <p>Correct: the chip got a voice. Level 2 is open. <a href="#inside">Enter level 2</a></p>
+            </fieldset>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 2, the die map and its checkpoint.
+             The parts and figures come from Espressif's ESP32 datasheet. -->
+        <section id="inside">
+            <h2><img src="images/icons/circuit-board.svg" alt="" width="24" height="24">Level 2: Inside the chip</h2>
+            <p>The ESP32 is a system on a chip: processors, memory and two radios share one package smaller than a fingernail. Select a part of the chip to see what it does.</p>
+            <figure>
+                <fieldset>
+                    <legend>ESP32 die map</legend>
+                    <label><input type="radio" name="part" checked>CPU cores <small>2 × 240 MHz</small></label>
+                    <label><input type="radio" name="part">SRAM <small>520 KB</small></label>
+                    <label><input type="radio" name="part">ROM <small>448 KB</small></label>
+                    <label><input type="radio" name="part">ULP <small>low power</small></label>
+                    <label><input type="radio" name="part">Wi-Fi <small>2.4 GHz</small></label>
+                    <label><input type="radio" name="part">Bluetooth <small>v4.2</small></label>
+                    <label><input type="radio" name="part">Peripherals <small>34 pins</small></label>
+                </fieldset>
+                <dl>
+                    <dt>CPU cores: two brains</dt>
+                    <dd>Two 32-bit Xtensa LX6 cores at up to 240 MHz. One can look after the radio while the other runs your program.</dd>
+                    <dt>SRAM: working memory</dt>
+                    <dd>520 KB, about a thousand times the MSP430's.</dd>
+                    <dt>ROM: start-up code</dt>
+                    <dd>448 KB of ROM holds the start-up code. Your own program lives on a separate flash chip, which can be up to 16 MB.</dd>
+                    <dt>ULP: the night watch</dt>
+                    <dd>An ultra-low-power coprocessor can check sensors while the main cores sleep. In deep sleep the chip draws about 10 microamps.</dd>
+                    <dt>Wi-Fi: the internet</dt>
+                    <dd>A 2.4 GHz Wi-Fi radio (802.11 b/g/n) with speeds of up to 150 Mbps.</dd>
+                    <dt>Bluetooth: short range</dt>
+                    <dd>Classic Bluetooth and Bluetooth Low Energy (v4.2), for phones, speakers and wearables.</dd>
+                    <dt>Peripherals</dt>
+                    <dd>34 input/output pins, an analog-to-digital converter with up to 18 inputs, two digital-to-analog converters and 10 touch sensors, so a fingertip can be a button.</dd>
+                </dl>
+                <figcaption>A simplified map of the ESP32's parts. Use the arrow keys to step through them.</figcaption>
+            </figure>
+            <fieldset>
+                <legend><strong><img src="images/icons/key.svg" alt="" width="24" height="24">Checkpoint</strong> Which part keeps watch while the main cores sleep?</legend>
+                <label><input type="radio" name="checkpoint-2" value="wifi">The Wi-Fi radio</label>
+                <label><input type="radio" name="checkpoint-2" value="correct">The ULP coprocessor</label>
+                <label><input type="radio" name="checkpoint-2" value="flash">The flash chip</label>
+                <p>Not quite. Look for the part named after low power.</p>
+                <p>Correct. Level 3 is open. <a href="#in-the-wild">Enter level 3</a></p>
+            </fieldset>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 3, the level-up table and its checkpoint. -->
+        <section id="in-the-wild">
+            <h2><img src="images/icons/earth.svg" alt="" width="24" height="24">Level 3: In the wild</h2>
+            <p>At the launch, Espressif showed 160 smart lights linking themselves into one mesh network, and an ESP32 driving a screen that ran the classic shooter Doom.</p>
+            <p>Espressif's chips were already finding their way into commercial lighting and smart-home appliances. By 2023 Espressif had shipped more than a billion chips, counting from its earlier ESP8266.</p>
+            <figure>
+                <table>
+                    <caption>Level up: MSP430 → ESP32</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Stat</th>
+                            <th scope="col">MSP430</th>
+                            <th scope="col">ESP32</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Data width</th>
+                            <td>16-bit</td>
+                            <td>32-bit, 2 cores</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Clock</th>
+                            <td>3.3 MHz</td>
+                            <td>240 MHz</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RAM</th>
+                            <td>512 bytes</td>
+                            <td>520 KB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Program</th>
+                            <td>16 KB ROM</td>
+                            <td>Up to 16 MB of flash</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">New skills</th>
+                            <td>Deep sleep, sensor input, LCD driver</td>
+                            <td>Wi-Fi, Bluetooth, a second core</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+            <fieldset>
+                <legend><strong><img src="images/icons/key.svg" alt="" width="24" height="24">Checkpoint</strong> What kind of products were Espressif's chips going into?</legend>
+                <label><input type="radio" name="checkpoint-3" value="calculators">Pocket calculators</label>
+                <label><input type="radio" name="checkpoint-3" value="correct">Connected lights and smart-home appliances</label>
+                <label><input type="radio" name="checkpoint-3" value="satellites">Tiny satellites</label>
+                <p>Not quite. Think connected, and think home.</p>
+                <p>Correct. Level 4 is open. <a href="#side-quest">Enter level 4</a></p>
+            </fieldset>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted level 4, the side quest and the end of the timeline. -->
+        <section id="side-quest">
+            <h2><img src="images/icons/flag.svg" alt="" width="24" height="24">Level 4: Side quest</h2>
+            <p>Remember the MSP430's plant-sitter? Give it Wi-Fi and the plant can tell you itself.</p>
+            <article>
+                <h3>Quest: a plant that messages you</h3>
+                <figure>
+                    <ul>
+                        <li><img src="images/chips/esp32.png" alt="" width="128" height="128">ESP32</li>
+                        <li><img src="images/icons/waves.svg" alt="" width="24" height="24">Soil probe</li>
+                        <li><img src="images/icons/usb.svg" alt="" width="24" height="24">USB power</li>
+                        <li><img src="images/icons/wifi.svg" alt="" width="24" height="24">Home Wi-Fi</li>
+                        <li><img src="images/icons/smartphone.svg" alt="" width="24" height="24">Phone alert</li>
+                    </ul>
+                    <figcaption>Recipe: an ESP32 board, a soil probe, USB power and your home Wi-Fi.</figcaption>
+                </figure>
+                <ol>
+                    <li>Read the soil probe on one of the analog inputs.</li>
+                    <li>Join your home Wi-Fi network.</li>
+                    <li>Serve a small web page that shows how thirsty the plant is.</li>
+                    <li>Bonus: sleep between readings, then wake to send an alert.</li>
+                </ol>
+                <p><strong>Reward:</strong> Skill learned: the internet.</p>
+            </article>
+            <p>From 32 bytes of RAM in 1974 to 520 KB in 2016: the microcontroller went from running Simon to running Doom.</p>
+        </section>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the closing circuit. Each cleared checkpoint closes a switch,
+             and once every level is open the current reaches the bulb and it lights. -->
+        <figure>
+            <figcaption><img src="images/icons/lightbulb.svg" alt="" width="24" height="24">Final circuit</figcaption>
+            <ol>
+                <li><img src="images/chips/esp32.png" alt="" width="128" height="128">ESP32</li>
+                <li>Level 1</li>
+                <li>Level 2</li>
+                <li>Level 3</li>
+                <li>Bulb</li>
+            </ol>
+            <p>Clear all three checkpoints to close the switches and light the bulb.</p>
+            <p><strong>Circuit complete: timeline clear</strong> <a href="index.html#timeline">Back to the timeline</a></p>
+        </figure>
+
+        <!-- GenAI attribution: Claude (Anthropic) drafted the help bar that links the chip pages in order. -->
+        <nav aria-label="Timeline">
+            <p>Clear a checkpoint to open the next level.</p>
+            <ul>
+                <li><a href="msp430.html" rel="prev">MSP430</a></li>
+                <li><a href="index.html#timeline"><img src="images/icons/home.svg" alt="" width="24" height="24">Timeline</a></li>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- GenAI attribution: Claude (Anthropic) drafted the footer, the sources list and the credits. -->
+    <footer>
+        <p>Silicon Timeline · CS1115 Web Development 1</p>
+        <p><a href="#top">Back to top</a></p>
+        <h2>Sources</h2>
+        <ul>
+            <li><a href="https://www.espressif.com/en/media_overview/news/20160907-esp32briefing">Espressif Announces the Launch of ESP32 Cloud on Chip</a>, Espressif Systems, 2016</li>
+            <li><a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">ESP32 Series Datasheet</a>, Espressif Systems</li>
+            <li><a href="https://www.espressif.com/en/news/1_Billion_Chip_Sales">1 Billion Chip Sales</a>, Espressif Systems, 2023</li>
+        </ul>
+        <h2>Credits</h2>
+        <dl>
+            <dt>Chip sprite</dt>
+            <dd><a href="https://opengameart.org/content/microchips-cpus-ics">Microchips / CPUs / ICs</a> by knekko (CC0)</dd>
+            <dt>Icons</dt>
+            <dd><a href="https://pixelarticons.com/free/">Pixelarticons</a> by Gerrit Halfmann (MIT)</dd>
+            <dt>Font</dt>
+            <dd><a href="https://github.com/IdreesInc/Monocraft">Monocraft</a> by Idrees Hassan (SIL Open Font License)</dd>
+        </dl>
+    </footer>
+</body>
+</html>
