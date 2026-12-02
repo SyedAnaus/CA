@@ -11,12 +11,12 @@
     --die: #4b4637;
     --glow: #f2c14e;
     --glow-dim: #b98a2c;
-    --pad: #b79d6a;
     --shadow: rgb(59 55 43 / 0.3);
     --grid-line: rgb(59 55 43 / 0.07);
     --px: 0.25rem;
     --inset: 1rem;
     --gutter: clamp(1rem, 4vw, 3rem);
+    --trace: calc(var(--gutter) / 2);
     --font: "Monocraft", ui-monospace, "Cascadia Mono", Consolas, monospace;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     /* A highlight bar that sweeps in from the left when a menu item is selected, as in NieR:Automata. */
@@ -144,7 +144,6 @@ a[href="#main"]:focus {
 body > header img,
 section > h2 img,
 main > aside > h2 img,
-main > figure > figcaption img,
 main > nav[aria-label="Timeline"] img {
     width: 2rem;
     height: 2rem;
@@ -315,8 +314,7 @@ section > h2 {
 /* GenAI attribution: Claude (Anthropic) drafted the shared window panels, their title bars and the hover effect that selects them. */
 #overview,
 main > aside,
-main > aside ~ section,
-main > figure {
+main > aside ~ section {
     border: 2px solid var(--ink);
     background: var(--panel);
     box-shadow: var(--px) var(--px) 0 var(--shadow);
@@ -326,8 +324,7 @@ main > figure {
 #overview > h2,
 #timeline h3,
 main > aside > h2,
-main > aside ~ section > h2,
-main > figure > figcaption {
+main > aside ~ section > h2 {
     padding: 0.5rem var(--inset);
     background: var(--ink);
     color: var(--paper);
@@ -337,7 +334,6 @@ main > figure > figcaption {
 #timeline h3::after,
 main > aside > h2::after,
 main > aside ~ section > h2::after,
-main > figure > figcaption::after,
 #side-quest h3::after {
     flex: 1;
     height: 0.75rem;
@@ -346,20 +342,18 @@ main > figure > figcaption::after,
     content: "";
 }
 
-/* Hovering a window selects it: a rust marker grows down its left edge and the window lifts slightly. */
+/* Hovering a window selects it: a rust marker grows down its left edge and the window lifts slightly.
+   Level windows use the circuit trace in their margin instead, and their pad on it turns rust. */
 #overview,
 #timeline article,
 main > aside,
-main > aside ~ section,
-main > figure {
+main > aside ~ section {
     position: relative;
 }
 
 #overview::before,
 #timeline article::before,
-main > aside::before,
-main > aside ~ section::before,
-main > figure::before {
+main > aside::before {
     position: absolute;
     top: -2px;
     bottom: -2px;
@@ -373,17 +367,14 @@ main > figure::before {
 
 #overview:hover::before,
 #timeline article:hover::before,
-main > aside:hover::before,
-main > aside ~ section:hover::before,
-main > figure:hover::before {
+main > aside:hover::before {
     scale: 1 1;
 }
 
 #overview:hover > h2::after,
 #timeline article:hover h3::after,
 main > aside:hover > h2::after,
-main > aside ~ section:hover > h2::after,
-main > figure:hover > figcaption::after {
+main > aside ~ section:hover > h2::after {
     opacity: 0.75;
 }
 
@@ -626,8 +617,7 @@ main > aside ~ section > aside {
 
 /* Chunky pixel buttons that fill from the left on hover and press in when clicked. */
 #timeline article footer > a,
-main > aside ~ section > fieldset > p a,
-main > figure > p a {
+main > aside ~ section > fieldset > p a {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -645,7 +635,6 @@ main > figure > p a {
 /* A play arrow drawn on a 4 by 7 pixel grid. */
 #timeline article footer > a::after,
 main > aside ~ section > fieldset > p a::after,
-main > figure > p a::after,
 main > nav[aria-label="Timeline"] a[rel="next"]::after,
 main > nav[aria-label="Timeline"] a[rel="prev"]::before {
     flex: none;
@@ -657,15 +646,13 @@ main > nav[aria-label="Timeline"] a[rel="prev"]::before {
 }
 
 #timeline article footer > a:hover,
-main > aside ~ section > fieldset > p a:hover,
-main > figure > p a:hover {
+main > aside ~ section > fieldset > p a:hover {
     background-size: 100% 100%;
     color: var(--paper);
 }
 
 #timeline article footer > a:active,
-main > aside ~ section > fieldset > p a:active,
-main > figure > p a:active {
+main > aside ~ section > fieldset > p a:active {
     box-shadow: none;
     transform: translate(var(--px), var(--px));
 }
@@ -1046,9 +1033,13 @@ main > aside ~ section > aside strong {
 }
 
 #main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > :not(h2),
-#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > h2 img,
-#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section::before {
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > h2 img {
     display: none;
+}
+
+#main > aside ~ section:not(:has([value="correct"]:checked)) ~ section::before {
+    --node: var(--line);
+    translate: none;
 }
 
 #main > aside ~ section:not(:has([value="correct"]:checked)) ~ section > h2 {
@@ -1510,210 +1501,80 @@ main > aside ~ section > fieldset:has([value="correct"]:checked) > p:last-of-typ
     text-transform: uppercase;
 }
 
-/* GenAI attribution: Claude (Anthropic) drafted the closing circuit. Each cleared checkpoint closes a switch, and once every level is open the current reaches the bulb and it lights. */
-main > figure {
-    margin-top: 3rem;
-}
-
-main > figure > figcaption {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.125rem;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-/* The board: dark and dotted with vias, with one trace from the chip to the bulb. */
-main > figure ol {
-    --wire: 4rem;
-    --unit: 3px;
-    --switch: 2.5rem;
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 0 0 0.875rem;
-    isolation: isolate;
+/* GenAI attribution: Claude (Anthropic) drafted the circuit trace that runs down the margin beside the levels and the bulb it lights at the end of the page. */
+/* A pad sits beside each level's title bar, joined to the next by a trace in the margin. The trace is
+   dashed while that stretch of circuit is open and turns solid once the level below it unlocks. */
+main > aside ~ section::before {
+    --node: var(--ink);
+    --wire: repeating-linear-gradient(var(--line) 0 4px, transparent 4px 10px);
+    position: absolute;
+    top: calc(1.5rem - 5px);
+    bottom: calc(-4.5rem - 4px);
+    left: calc(-7px - var(--trace));
+    width: calc(var(--trace) + 5px);
     background:
-        radial-gradient(rgb(255 255 255 / 0.1) 0 1px, transparent 1.5px) 0 0 / 0.75rem 0.75rem,
-        var(--die);
-    list-style: none;
-}
-
-/* The trace, and the live part of it, which reaches from the chip to the next open switch. */
-main > figure ol::before,
-main > figure ol::after {
-    position: absolute;
-    top: var(--wire);
-    left: 10%;
-    height: 4px;
-    margin-top: -2px;
+        linear-gradient(var(--node) 0 0) 0 0 / 10px 10px no-repeat,
+        linear-gradient(var(--node) 0 0) 10px 4px / 100% 2px no-repeat,
+        var(--wire) 4px 10px / 2px 100% no-repeat;
     content: "";
 }
 
-main > figure ol::before {
-    right: 10%;
-    background: var(--line);
+main > aside ~ section:has([value="correct"]:checked)::before {
+    --wire: linear-gradient(var(--ink) 0 0);
 }
 
-main > figure ol::after {
-    width: 20%;
-    background: var(--glow);
+main > aside ~ section:hover::before {
+    --node: var(--rust);
 }
 
-main > figure li {
-    position: relative;
-    z-index: 1;
-    padding: calc(var(--wire) + 1.25rem) 0.125rem 0;
-    color: var(--slot);
-    font-size: 0.625rem;
-    line-height: 1.3;
-    text-align: center;
-    text-transform: uppercase;
+/* With every level open the whole trace is live, all the way down to the bulb. */
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > aside ~ section::before {
+    --node: var(--glow-dim);
+    --wire: linear-gradient(var(--glow-dim) 0 0);
 }
 
-/* The chip sits in a socket at the start of the trace. */
-main > figure li img {
+/* The trace ends in a small bulb hanging in the margin beside the help bar. */
+main > nav[aria-label="Timeline"]::before {
+    --glass: var(--line);
     position: absolute;
-    top: calc(var(--wire) - 1.25rem);
-    left: 50%;
-    width: 2.5rem;
-    padding: 0.125rem;
-    border: 2px solid var(--ink);
-    background: var(--panel);
-    translate: -50% 0;
-}
-
-/* Each switch is two pads and a lever that swings shut when its level's checkpoint is cleared. */
-main > figure li:nth-child(n + 2):nth-child(-n + 4)::after {
-    position: absolute;
-    top: calc(var(--wire) - 0.375rem);
-    left: 50%;
-    width: var(--switch);
-    height: 0.75rem;
-    margin-left: calc(var(--switch) / -2);
-    background:
-        linear-gradient(var(--pad) 0 0) left center / 0.5rem 0.5rem no-repeat,
-        linear-gradient(var(--pad) 0 0) right center / 0.5rem 0.5rem no-repeat,
-        var(--die);
-    content: "";
-}
-
-main > figure li:nth-child(n + 2):nth-child(-n + 4)::before {
-    position: absolute;
-    z-index: 1;
-    top: calc(var(--wire) - 2px);
-    left: calc(50% - var(--switch) / 2 + 0.25rem);
-    width: calc(var(--switch) - 0.5rem);
-    height: 4px;
-    background: var(--slot);
-    transform-origin: left center;
-    rotate: -35deg;
-    content: "";
-}
-
-/* The bulb stands on the end of the trace, dark until the circuit is complete. */
-main > figure li:last-child::before {
-    --glass: var(--slot);
-    position: absolute;
-    top: calc(var(--wire) - 14 * var(--unit));
-    left: 50%;
-    width: calc(10 * var(--unit));
-    height: calc(14 * var(--unit));
-    margin-left: calc(-5 * var(--unit));
+    top: calc(1.5rem - 4px);
+    left: calc(-0.5rem - var(--trace) - 5 * var(--bulb-unit));
+    width: calc(10 * var(--bulb-unit));
+    height: calc(14 * var(--bulb-unit));
     background:
         linear-gradient(var(--glass) 0 64.29%, transparent 64.29%),
-        repeating-linear-gradient(var(--line) 0 var(--unit), var(--ink-soft) var(--unit) calc(2 * var(--unit)));
+        repeating-linear-gradient(var(--line) 0 var(--bulb-unit), var(--ink-soft) var(--bulb-unit) calc(2 * var(--bulb-unit)));
     clip-path: var(--bulb);
+    rotate: 180deg;
     content: "";
 }
 
-/* Its glow, waiting behind the glass. */
-main > figure li:last-child::after {
+/* Its glow, waiting behind it. */
+main > nav[aria-label="Timeline"]::after {
     position: absolute;
     z-index: -1;
-    top: calc(var(--wire) - 20.5 * var(--unit));
-    left: 50%;
-    width: calc(22 * var(--unit));
-    height: calc(22 * var(--unit));
-    margin-left: calc(-11 * var(--unit));
+    top: calc(1.5rem - 4px - 5.5 * var(--bulb-unit));
+    left: calc(-0.5rem - var(--trace) - 15 * var(--bulb-unit));
+    width: calc(30 * var(--bulb-unit));
+    height: calc(30 * var(--bulb-unit));
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(242 193 78 / 0.9), rgb(242 193 78 / 0.3) 60%, transparent);
+    background: radial-gradient(closest-side, rgb(242 193 78 / 0.9), rgb(242 193 78 / 0.25) 60%, transparent);
     opacity: 0;
     content: "";
 }
 
-main > figure > p {
-    padding: 0.75rem var(--inset);
-    color: var(--ink-soft);
-    font-size: 0.875rem;
-}
-
-/* A banner replaces the instructions once the bulb is lit. */
-main > figure > p:last-of-type {
-    display: none;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1rem;
-    background: var(--ink);
-    color: var(--paper);
-}
-
-main > figure > p strong {
-    text-transform: uppercase;
-}
-
-main > figure > p strong::before {
-    margin-right: 0.5rem;
-    color: var(--glow);
-    content: "★";
-}
-
-/* Clearing a checkpoint closes its switch, and the live trace reaches the next one. */
-main:has(> section:nth-of-type(1) [value="correct"]:checked) > figure li:nth-child(2)::before,
-main:has(> section:nth-of-type(2) [value="correct"]:checked) > figure li:nth-child(3)::before,
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:nth-child(4)::before {
-    background: var(--glow);
-    rotate: 0deg;
-}
-
-main:has(> section:nth-of-type(1) [value="correct"]:checked) > figure ol::after {
-    width: 40%;
-}
-
-main:has(> section:nth-of-type(2) [value="correct"]:checked) > figure ol::after {
-    width: 60%;
-}
-
-/* With every level open the circuit is complete: current flows and the bulb lights. */
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure ol::after {
-    width: 80%;
-    background: repeating-linear-gradient(90deg, var(--glow) 0 0.75rem, var(--glow-dim) 0.75rem 1.5rem);
-}
-
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child {
-    color: var(--glow);
-}
-
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child::before {
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > nav[aria-label="Timeline"]::before {
     --glass: var(--glow);
 }
 
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child::after {
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > nav[aria-label="Timeline"]::after {
     opacity: 1;
-}
-
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure > p:first-of-type {
-    display: none;
-}
-
-main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure > p:last-of-type {
-    display: flex;
 }
 
 /* GenAI attribution: Claude (Anthropic) drafted the help bar at the foot of each chip page, modelled on NieR's button-prompt bar. */
 main > nav[aria-label="Timeline"] {
+    --bulb-unit: 1px;
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1730,6 +1591,31 @@ main > nav[aria-label="Timeline"] {
 main > nav[aria-label="Timeline"] p {
     color: var(--ink-soft);
     font-size: 0.8125rem;
+}
+
+main > nav[aria-label="Timeline"] p:last-of-type {
+    display: none;
+    color: var(--ink);
+}
+
+main > nav[aria-label="Timeline"] p:last-of-type::before {
+    margin-right: 0.5rem;
+    color: var(--glow-dim);
+    content: "★";
+}
+
+/* Once the bulb is lit, the help bar says so and points on to the next chip. */
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > nav[aria-label="Timeline"] p:first-of-type {
+    display: none;
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > nav[aria-label="Timeline"] p:last-of-type {
+    display: block;
+}
+
+main:has(> section:nth-of-type(3) [value="correct"]:checked) > nav[aria-label="Timeline"] li:last-child a {
+    background-size: 100% 100%;
+    color: var(--paper);
 }
 
 main > nav[aria-label="Timeline"] ul {
@@ -1885,7 +1771,7 @@ body > footer li::marker {
 
 @keyframes current {
     to {
-        background-position: 1.5rem 0;
+        background-position: 0 16px;
     }
 }
 
@@ -1951,20 +1837,8 @@ body > footer li::marker {
         grid-template-rows: repeat(2, 6rem);
     }
 
-    main > figure ol {
-        --wire: 5.25rem;
-        --unit: 4px;
-        --switch: 3.25rem;
-    }
-
-    main > figure li {
-        font-size: 0.75rem;
-    }
-
-    main > figure li img {
-        top: calc(var(--wire) - 2.375rem);
-        width: 4.75rem;
-        padding: 0.25rem;
+    main > nav[aria-label="Timeline"] {
+        --bulb-unit: 2px;
     }
 }
 
@@ -2191,7 +2065,7 @@ body > footer li::marker {
     }
 
     main > aside {
-        grid-row: 1 / span 8;
+        grid-row: 1 / span 7;
         grid-column: 2;
         grid-template-columns: minmax(0, 1fr);
         margin-top: 0.5rem;
@@ -2246,7 +2120,6 @@ body > footer li::marker {
     main > aside ~ section > fieldset > label,
     main > aside ~ section > fieldset > p a,
     #timeline article footer > a,
-    main > figure > p a,
     #inside figure label {
         transition: background-size 0.3s var(--ease), color 0.3s var(--ease);
     }
@@ -2254,24 +2127,20 @@ body > footer li::marker {
     #overview,
     #timeline article,
     main > aside,
-    main > aside ~ section,
-    main > figure {
+    main > aside ~ section {
         transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
 
     #overview::before,
     #timeline article::before,
-    main > aside::before,
-    main > aside ~ section::before,
-    main > figure::before {
+    main > aside::before {
         transition: scale 0.35s var(--ease);
     }
 
     #overview:hover,
     #timeline article:hover,
     main > aside:hover,
-    main > aside ~ section:hover,
-    main > figure:hover {
+    main > aside ~ section:hover {
         box-shadow: calc(var(--px) + 3px) calc(var(--px) + 3px) 0 var(--shadow);
         translate: -3px -3px;
     }
@@ -2279,8 +2148,7 @@ body > footer li::marker {
     #overview:hover > h2::after,
     #timeline article:hover h3::after,
     main > aside:hover > h2::after,
-    main > aside ~ section:hover > h2::after,
-    main > figure:hover > figcaption::after {
+    main > aside ~ section:hover > h2::after {
         animation: stripes 0.5s linear infinite;
     }
 
@@ -2332,24 +2200,34 @@ body > footer li::marker {
         animation-delay: 2.4s;
     }
 
-    /* Switches swing shut and the live trace grows; the bulb waits for the current to arrive before it lights. */
-    main > figure ol::after {
-        transition: width 0.8s var(--ease);
+    /* A level lifts on hover, but its stretch of trace stays put. */
+    main > aside ~ section::before,
+    main > aside ~ section::after {
+        transition: translate 0.35s var(--ease);
     }
 
-    main > figure li:nth-child(n + 2):nth-child(-n + 4)::before {
-        transition: rotate 0.45s var(--ease), background-color 0.45s var(--ease);
+    main > aside ~ section:hover::before,
+    main > aside ~ section:hover::after {
+        translate: 3px 3px;
     }
 
-    main > figure li:last-child::after {
-        transition: opacity 0.6s var(--ease) 0.8s;
+    /* Once complete, current runs down the trace, and the bulb lights when it arrives. */
+    main:has(> section:nth-of-type(3) [value="correct"]:checked) > aside ~ section::after {
+        position: absolute;
+        top: calc(1.5rem + 5px);
+        bottom: calc(-4.5rem - 4px);
+        left: calc(-3px - var(--trace));
+        width: 2px;
+        background: repeating-linear-gradient(var(--glow) 0 6px, transparent 6px 16px);
+        animation: current 1.2s linear infinite;
+        content: "";
     }
 
-    main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure ol::after {
-        animation: current 0.8s linear infinite;
+    main > nav[aria-label="Timeline"]::after {
+        transition: opacity 0.6s var(--ease) 0.6s;
     }
 
-    main:has(> section:nth-of-type(3) [value="correct"]:checked) > figure li:last-child::after {
-        animation: glow 2.4s ease-in-out 1.4s infinite alternate;
+    main:has(> section:nth-of-type(3) [value="correct"]:checked) > nav[aria-label="Timeline"]::after {
+        animation: glow 2.4s ease-in-out 1.2s infinite alternate;
     }
 }
